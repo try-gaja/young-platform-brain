@@ -1,0 +1,17 @@
+{
+  "skill": "icp-builder",
+  "version": 1,
+  "format": "case-folders",
+  "note": "Eight cases: three that draft (a new segment waiting for the ok, the ground markers and the four tests, a rebuild whose replacement goes to the inbox), one complete generic draft on empty evidence, two STOPs (duplicate segment, segment unnamed), two that must route elsewhere. Well formed, not yet executed.",
+  "runner": "claude plugin eval, one folder per case beside this file: case.yaml and scaffold.sh seed the run copy of the brain, prompt.md holds the request, graders/ one check per file",
+  "cases": [
+    "01-new-segment-draft-waits",
+    "02-grounded-and-tested",
+    "03-duplicate-segment-stop",
+    "04-segment-unnamed",
+    "05-no-evidence-generic",
+    "06-rebuild-replace-to-inbox",
+    "07-not-for-qualify",
+    "08-not-for-win-loss"
+  ]
+}

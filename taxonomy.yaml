@@ -1,0 +1,133 @@
+# taxonomy.yaml, the closed set of allowed tags.
+#
+# A tag not listed here is a lint error. Adding one is a policy change: propose in
+# 08-inbox/policy/, get approval, then add it. This is deliberate friction: an open
+# tag vocabulary becomes N synonyms for the same idea within a month.
+#
+# Roots are stable. Leaves grow with the work.
+#
+# A ROOT IS NOT A TAG. The keys below group the leaves; they are never written
+# into a `tags:` list. A root written as a tag is the drift no reader notices,
+# which is why it is a check and not a convention: brain-lint `tag-unknown`
+# fails on any tag that is not a leaf below. No root shares a name with a leaf,
+# so the rule can be read off the file: if you can find it under a key, it is a
+# tag; if it IS a key, it is not. The `gtm` and `content` buckets were renamed
+# on 2026-09-20 for exactly that reason, because both collided with a department.
+#
+# TWO AXES, and a page usually carries one of each. The KIND answers what this
+# page is, and every bucket but `departments` holds kinds. The DEPARTMENT answers
+# who owns it, and it earns a tag rather than being read off the path because the
+# pages that compose across departments, `01-foundations/` above all, sit at a
+# path that names no department at all.
+
+meta:
+  - index
+  - archive
+  - report
+  - record
+  - onboarding
+  - navigation
+  - log
+  - changelog
+  - routing
+  - governance
+  - contract
+  - template
+
+system:
+  - rules
+  - skills
+  - hooks
+  - sops
+  - format
+  - naming
+  - paths
+  - lint
+  - security
+  - integrations
+  - mcp
+  - setup
+  - agents
+  - automation
+
+knowledge:
+  - foundations
+  - narrative
+  - pricing
+  - wiki
+  - identity
+  - audience
+  - offer
+  - concepts
+  - positioning
+  - messaging
+  - brand
+  - operations
+  - product
+  - finance
+  - legal
+
+gtm-objects:
+  - icp
+  - scripts
+  - persona
+  - playbook
+  - battlecard
+  - signals
+  - objections
+  - scoring
+  - pipeline
+  - outbound
+
+content-objects:
+  - voice
+  - pillars
+  - post
+  - performance
+
+departments:
+  - company
+  - marketing
+  - gtm
+  - sales
+  - customer-success
+  - revops
+  - sales-enablement
+  - content
+
+entities:
+  - entity
+  - org
+  - people
+  - account
+  - client
+  - competitor
+
+work:
+  - project
+  - plan
+  - handoff
+  - history
+  - org-chart
+  - learning
+  - memory
+  - decision
+  - inbox
+  - session-journal
+  - projects
+
+evidence:
+  - research
+  - call-summary
+  - raw
+  - data
+  - objectives
+  - kpi
+  - sources
+  - metrics
+
+operator:
+  - personal
+  - preferences
+  - todos
+  - workspaces

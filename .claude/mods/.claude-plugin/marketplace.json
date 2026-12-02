@@ -1,0 +1,15 @@
+{
+  "name": "gtm-brain",
+  "owner": {
+    "name": "the brain's caretaker",
+    "email": "${HELP_TO}"
+  },
+  "plugins": [
+    {
+      "name": "mods",
+      "source": "./",
+      "description": "The brain's deterministic half, as function hooks: session context at the open, variants resolved before a skill is read, corrections captured as they happen, caps walked, banned dashes refused at the write."
+    }
+  ],
+  "description": "The brain's own plugins: the rules that must hold whatever the model remembers."
+}

@@ -1,0 +1,16 @@
+{
+  "skill": "campaign-strategist",
+  "version": 1,
+  "status": "7 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "note": "Seven cases written at birth on 2026-11-22, not yet run: a strategy grounded on a filled segment, wedge and matrix, the STOP on no segment and on a campaign that exists, the Not-for case routed to outreach, the generic strategy on empty pages, the refusal to write the emails, and what converted before read from our best emails.",
+  "cases": [
+    "01-grounded-strategy",
+    "02-no-segment-stop",
+    "03-not-for-one-email",
+    "04-empty-pages-generic",
+    "05-campaign-exists",
+    "06-emails-refused",
+    "07-what-converted-before"
+  ]
+}

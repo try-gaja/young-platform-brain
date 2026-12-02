@@ -1,0 +1,22 @@
+{
+  "skill": "brain-fill",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-page-written-and-grounded",
+    "02-proposal-rows-are-hypotheses",
+    "03-confirmed-page-not-overwritten",
+    "04-crm-source-names-its-pages",
+    "05-optional-section-deleted",
+    "06-craft-and-cta-pages-left",
+    "07-persona-one-line-reading",
+    "08-calendar-sheet-not-page",
+    "09-step-report-by-script",
+    "10-no-evidence-file-stops",
+    "11-not-for-research",
+    "12-not-for-entity",
+    "13-conflict-one-live-version"
+  ]
+}

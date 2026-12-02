@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "exa": {
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp?login"
+    },
+    "firecrawl": {
+      "type": "http",
+      "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+    }
+  },
+  "_note": "exa is the search provider and firecrawl the scraper. Both are signed in over OAuth from /mcp, as QUICKSTART.md walks the reader through, and carry no key. A server that reads a key as ${VAR} is added by the stack guide, which also says how the key reaches Claude Code: ${VAR} is expanded from the process environment and never from .env. Connectors authorised through claude.ai (the notetaker, the CRM, the mail, the calendar, the document store, the design tool, Slack) carry no local key and do NOT belong here. Every server here has its entry in .claude/tools/connections.md, the pair rule of .claude/rules/security-baseline.md section 10."
+}

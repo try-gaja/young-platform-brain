@@ -1,0 +1,17 @@
+{
+  "skill": "next-move",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-sales-variant-open-deal",
+    "02-prospecting-no-deal",
+    "03-five-blocks-no-write",
+    "04-stop-no-account",
+    "05-stop-account-unknown",
+    "06-not-for-the-message",
+    "07-empty-pages-generic-move",
+    "08-widen-through-the-champion"
+  ]
+}

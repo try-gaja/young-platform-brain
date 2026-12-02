@@ -1,0 +1,39 @@
+#!/bin/bash
+# Seed the workspace with the brain this suite runs from: a copy made by `git archive HEAD`
+# into an empty folder, never the live repo, which is refused by its .git.
+# The skill texts and the eval cases stay out, so the run without the skill finds no
+# procedure to read and no run sees its graders.
+set -e
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." 2>/dev/null && pwd)"
+if [ ! -f "$SRC/index.md" ] || [ -e "$SRC/.git" ]; then
+  echo "scaffold: $SRC is not a copy of the brain without .git; make one with git archive HEAD | tar -x -C <empty folder>, then run claude plugin eval on the skill from that folder" >&2
+  exit 1
+fi
+(cd "$SRC" && tar cf - --exclude './.claude/skills/*/SKILL.md' --exclude './.claude/skills/*/evals' .) | tar xf -
+
+# --- the case ---
+mkdir -p 12-workspace/01-workstreams/content/01-knowledge
+cat > 12-workspace/01-workstreams/content/01-knowledge/voice.md <<'EOF'
+---
+status: emergent
+scope: personal
+description: "How the operator writes on LinkedIn"
+last-reviewed: 2026-11-15
+tags: [voice]
+related: []
+---
+
+# Voice, content
+
+- One sentence per line.
+- Open on a scene from the warehouse floor, never on a claim about the market.
+- Never "game-changer", never "unlock", never "the truth is".
+- Italian readers get Italian posts.
+EOF
+
+# --- the brain as a clean git tree, no remote ---
+git init -q
+git add -A
+git -c user.name="Eval Run" -c user.email=eval@localhost commit -qm "scaffold"
+git config user.name "Eval Run"
+git config user.email eval@localhost

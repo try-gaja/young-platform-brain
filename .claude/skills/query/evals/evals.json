@@ -1,0 +1,19 @@
+{
+  "skill": "query",
+  "version": 3,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-what-we-know-about-acme",
+    "02-preflight-true-gap",
+    "03-no-question-stops",
+    "04-sensor-records-a-gap",
+    "05-sensor-records-a-full-answer",
+    "06-superseded-claim-not-current",
+    "07-legacy-icp-not-current",
+    "08-a-write-not-a-question",
+    "09-not-for-ingest",
+    "10-not-for-brain-lint"
+  ]
+}

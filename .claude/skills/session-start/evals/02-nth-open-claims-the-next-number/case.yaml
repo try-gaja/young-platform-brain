@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 02-nth-open-claims-the-next-number
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,17 @@
+{
+  "skill": "graphify",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-scoped-build-over-the-wiki",
+    "02-desks-out-by-default",
+    "03-lookup-is-query",
+    "04-orphans-are-brain-lint",
+    "05-no-scope-no-question",
+    "06-corpus-too-small",
+    "07-not-for-query",
+    "08-not-for-brain-lint"
+  ]
+}

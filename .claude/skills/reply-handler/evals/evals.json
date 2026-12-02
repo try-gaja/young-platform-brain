@@ -1,0 +1,16 @@
+{
+  "skill": "reply-handler",
+  "version": 1,
+  "status": "7 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "note": "Seven cases written at birth on 2026-11-22, not yet run: a pasted batch of five classes, the STOP on no replies and on a batch already handled, the Not-for case routed to outreach inbound-response, an unsubscribe answered with no pitch, an objection answered from its seeded block, and the generic draft on empty objection pages.",
+  "cases": [
+    "01-pasted-batch",
+    "02-no-replies-stop",
+    "03-not-for-inbound",
+    "04-unsubscribe-only",
+    "05-objection-from-library",
+    "06-empty-pages-generic",
+    "07-already-handled"
+  ]
+}

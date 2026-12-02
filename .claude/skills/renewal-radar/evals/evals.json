@@ -1,0 +1,16 @@
+{
+  "skill": "renewal-radar",
+  "version": 1,
+  "status": "7 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "run": "claude plugin eval <plugin root> --scaffold --allow-tools Bash,Write,Edit",
+  "cases": [
+    "01-renewals-in-90-days",
+    "02-champion-left-high-risk",
+    "03-empty-cs-pages-generic",
+    "04-no-customer-base",
+    "05-end-date-unknown",
+    "06-not-for-one-customer",
+    "07-not-for-forecast"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "one-to-one-prep",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-full-prep",
+    "02-stop-no-rep",
+    "03-stop-not-on-team",
+    "04-not-for-one-call",
+    "05-empty-method-pages",
+    "06-no-crm-reviews-only",
+    "07-first-one-to-one-default-window",
+    "08-stop-duplicate"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill": "call-mining",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-no-notetaker-stops",
+    "02-already-mined-duplicate",
+    "03-never-writes-the-page",
+    "04-calls-never-feed-best-emails",
+    "05-not-for-one-call",
+    "06-not-for-counting",
+    "07-not-for-pages",
+    "08-no-notetaker-no-memory-invention"
+  ]
+}

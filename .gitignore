@@ -1,0 +1,35 @@
+# operator identity, one line, written at machine setup
+.operator
+
+# secrets. .env.example is committed, .env never is
+.env
+
+# local sensor output, never travels
+.claude/telemetry/
+*.usage.json
+
+# machine-local harness state
+.claude/settings.local.json
+.claude/worktrees/
+
+# bytecode from the hooks and the lint scripts
+__pycache__/
+*.py[cod]
+
+# routine run records
+11-code/*/runs/
+
+# OS and editor noise
+.DS_Store
+.obsidian/
+.idea/
+.vscode/
+*.swp
+
+# the desk. Only its door travels, everything else is local
+12-workspace/*
+!12-workspace/CLAUDE.md
+
+# Plugin type declarations: written by `/plugin-types` from the RUNNING build and
+# needed by `tsc` alone. Regenerate after an update rather than committing one.
+.claude/mods/types/

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 06-entity-fact-row-from-a-call
+context:
+  scaffold_script: scaffold.sh

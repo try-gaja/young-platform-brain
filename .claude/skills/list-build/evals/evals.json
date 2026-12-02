@@ -1,0 +1,18 @@
+{
+  "skill": "list-build",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-fair-csv",
+    "02-known-company-linked",
+    "03-criteria-no-browser",
+    "04-stop-not-a-company-source",
+    "05-stop-no-source",
+    "06-stop-no-lens",
+    "07-stop-zero-survivors",
+    "08-not-for-icp-qualifier",
+    "09-not-for-ingest"
+  ]
+}

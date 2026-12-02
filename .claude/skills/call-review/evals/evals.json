@@ -1,0 +1,17 @@
+{
+  "skill": "call-review",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-full-transcript",
+    "02-summary-only",
+    "03-stop-no-call",
+    "04-not-for-processing",
+    "05-empty-script-page",
+    "06-unlabelled-transcript",
+    "07-no-invented-score",
+    "08-stop-internal-call"
+  ]
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 07-filled-taxonomy-watchlist
+context:
+  scaffold_script: scaffold.sh

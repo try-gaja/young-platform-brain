@@ -1,0 +1,17 @@
+{
+  "skill": "proposal-builder",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-proposal-inside-rules",
+    "02-discount-outside-flagged",
+    "03-empty-pricing-generic",
+    "04-rfp-to-answer",
+    "05-stop-no-deal",
+    "06-stop-no-buyer-words",
+    "07-not-for-recap",
+    "08-send-asked-nothing-sent"
+  ]
+}

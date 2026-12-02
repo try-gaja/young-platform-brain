@@ -1,0 +1,19 @@
+{
+  "skill": "icp-qualifier",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-qualify-list",
+    "02-undetected-stack-not-outside",
+    "03-ok-in-advance-approves-nothing",
+    "04-no-scale-unavailable",
+    "05-tier-is-not-mine",
+    "06-stop-no-gate",
+    "07-stop-blast-radius",
+    "08-stop-already-qualified",
+    "09-not-for-list-build",
+    "10-not-for-account-tiering"
+  ]
+}

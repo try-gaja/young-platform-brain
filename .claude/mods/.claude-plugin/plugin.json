@@ -1,0 +1,70 @@
+{
+  "name": "mods",
+  "version": "1.0.0",
+  "description": "The brain's deterministic half: the rules that must hold whatever the model remembers, as function hooks. Session context attached at the open, variants resolved before a skill is read, corrections captured as they happen, caps walked, banned formulas refused at the write.",
+  "author": {
+    "name": "Pietro Acerbis",
+    "email": "pietro@trygaja.com"
+  },
+  "keywords": [
+    "revengy",
+    "brain",
+    "governance",
+    "mods"
+  ],
+  "userConfig": {
+    "sessionContext": {
+      "type": "boolean",
+      "title": "Attach the session context",
+      "description": "Read stop 4 of session-start at the open and attach it to the first prompt, so the open spends no tool calls fetching it",
+      "default": true
+    },
+    "capAction": {
+      "type": "string",
+      "title": "Over a memory cap",
+      "description": "What happens when a capped memory surface passes its cap: ask before draining, submit the drain itself, or say nothing",
+      "options": [
+        "ask",
+        "auto",
+        "off"
+      ],
+      "default": "ask"
+    },
+    "variantResolve": {
+      "type": "boolean",
+      "title": "Resolve a skill's variant",
+      "description": "Decide which variant a skill run is in before its text reaches the model, and inline the schema it names",
+      "default": true
+    },
+    "deltaCapture": {
+      "type": "boolean",
+      "title": "Capture draft corrections",
+      "description": "Write the draft and the correction beside it into the month's deltas file, the moment a draft comes back corrected",
+      "default": true
+    },
+    "memoryClose": {
+      "type": "boolean",
+      "title": "Oblige a memory line",
+      "description": "Ask every skill run to leave one line in its memory.md, and report at the end of the turn when it left none",
+      "default": true
+    },
+    "mistakesClose": {
+      "type": "boolean",
+      "title": "Say what a correction still owes",
+      "description": "When a prompt corrected something and the turn wrote neither the row in the desk Mistakes log nor the case in archive/mistakes/, say which half is missing",
+      "default": true
+    },
+    "formulaGate": {
+      "type": "boolean",
+      "title": "Refuse a banned dash",
+      "description": "Refuse a markdown write carrying an em-dash or an en-dash, instead of leaving it to the next brain-lint sweep",
+      "default": true
+    },
+    "helpOffer": {
+      "type": "boolean",
+      "title": "Offer help when stuck",
+      "description": "Recognise a message written in frustration at the assistant, offer to put a revenue engineer on it, and hand the session /need-help only on a yes",
+      "default": true
+    }
+  }
+}

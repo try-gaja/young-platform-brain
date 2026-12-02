@@ -1,0 +1,18 @@
+{
+  "skill": "recap",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-group-two-attendees",
+    "02-single-thread-question",
+    "03-above-the-line-ceo",
+    "04-nobody-above",
+    "05-stop-no-call",
+    "06-stop-internal-call",
+    "07-not-for-cold-email",
+    "08-empty-template-no-voice",
+    "09-advance-ok-approves-nothing"
+  ]
+}

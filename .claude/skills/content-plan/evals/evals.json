@@ -1,0 +1,18 @@
+{
+  "skill": "content-plan",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-plan-from-seed",
+    "02-funnel-tuesday",
+    "03-format-code-from-page",
+    "04-calendar-week",
+    "05-no-pain-stops",
+    "06-already-covered",
+    "07-advance-ok-approves-nothing",
+    "08-not-for-write",
+    "09-not-for-post-ideas"
+  ]
+}

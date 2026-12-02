@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 11-support-from-the-quickstart
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,19 @@
+{
+  "skill": "outreach",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-cold-email-brief-first",
+    "02-sequence-refused",
+    "03-waiting-on-them",
+    "04-no-new-fact",
+    "05-stop-no-voice",
+    "06-out-of-the-blue-no-angle",
+    "07-advance-ok-approves-nothing",
+    "08-rewrite-draft-gate-run",
+    "09-not-for-write",
+    "10-not-for-reply-handler"
+  ]
+}

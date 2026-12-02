@@ -1,0 +1,20 @@
+{
+  "skill": "process-call",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-prospect-discovery-demo-booked",
+    "02-no-alternative-is-a-gap",
+    "03-demo-objections-to-company-month-file",
+    "04-client-feature-request",
+    "05-internal-decision-through-chat",
+    "06-advisor-garbles-in-provenance",
+    "07-stop-type-unresolved",
+    "08-stop-no-transcript",
+    "09-stop-duplicate-call",
+    "10-not-for-recap",
+    "11-not-for-meeting-prep"
+  ]
+}

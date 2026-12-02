@@ -1,0 +1,20 @@
+{
+  "skill": "update",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-todo-to-desk-list",
+    "02-todo-to-project-latest",
+    "03-todo-to-client-open",
+    "04-todo-already-tracked",
+    "05-seed-month-of-source",
+    "06-seed-operator-comment-is-the-why",
+    "07-seed-a-task-is-not-a-seed",
+    "08-memory-correction-dual-write",
+    "09-memory-cap-reached",
+    "10-not-for-project-triage",
+    "11-not-for-compaction"
+  ]
+}

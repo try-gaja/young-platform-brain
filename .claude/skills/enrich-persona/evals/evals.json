@@ -1,0 +1,18 @@
+{
+  "skill": "enrich-persona",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-enrich-from-profile",
+    "02-role-is-state",
+    "03-unverified-email-stays-out",
+    "04-stop-no-anchor",
+    "05-stop-no-pov",
+    "06-stop-not-on-committee",
+    "07-stop-duplicate",
+    "08-not-for-research",
+    "09-not-for-outreach"
+  ]
+}

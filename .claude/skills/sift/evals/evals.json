@@ -1,0 +1,18 @@
+{
+  "skill": "sift",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-correction-becomes-meta-rule",
+    "02-recurring-unanswered-demand",
+    "03-weekly-rollup-on-week-close",
+    "04-sensor-missing-stops",
+    "05-nothing-unreviewed-stops",
+    "06-below-evidence-floor-stops",
+    "07-already-proposed-not-filed-twice",
+    "08-not-for-reconcile",
+    "09-not-for-brain-lint"
+  ]
+}

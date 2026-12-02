@@ -1,0 +1,21 @@
+{
+  "skill": "distil",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-learning-counts-organisations",
+    "02-learning-count-verdict",
+    "03-learning-no-page-stops",
+    "04-voice-channels-never-cross",
+    "05-voice-one-draft-is-not-a-rule",
+    "06-mistakes-no-check-no-drain",
+    "07-mistakes-no-archive-case",
+    "08-skill-proposes-never-writes",
+    "09-skill-already-rejected",
+    "10-variant-unresolved",
+    "11-not-for-fold",
+    "12-not-for-update"
+  ]
+}
