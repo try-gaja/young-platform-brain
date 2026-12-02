@@ -11,7 +11,7 @@ related: []
 
 > **What this page is for.** The deal object of the CRM as the team runs it: the stages of each pipeline and the event that moves a deal between them, the forecast, each field and who writes it. [[.claude/skills/pipeline-review/SKILL.md]] reads the stage table. A skill copies a slug from this page and never derives it from the label.
 >
-> **How to fill it.** The base is the company's own CRM. `data-model-extraction` reads its schema and writes every field, pipeline and stage the team uses into the tables below, under the names the CRM gives them. The sections are a frame: adapt them to how this CRM groups its fields. An interview with whoever runs the pipeline gives what a schema never holds: what each stage and value means, who writes each field and on which event. Then read the starting model at the bottom against the tables.
+> **How to fill it.** The base is the company's own CRM. `audit`, variant `data-model`, reads its schema and writes every field, pipeline and stage the team uses into the tables below, under the names the CRM gives them. The sections are a frame: adapt them to how this CRM groups its fields. An interview with whoever runs the pipeline gives what a schema never holds: what each stage and value means, who writes each field and on which event. Then read the starting model at the bottom against the tables.
 >
 > **When the company departs from this guide.** A company with more than one pipeline writes one stage table per pipeline, under its name.
 

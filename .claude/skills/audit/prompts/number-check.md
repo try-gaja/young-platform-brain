@@ -2,14 +2,14 @@
 status: emergent
 scope: company
 description: "Brief of the subagent that recomputes the report's numbers"
-last-reviewed: 2026-10-17
+last-reviewed: 2026-12-02
 tags: [skills, data]
 related: []
 ---
 
 # Number check, the brief of the second reader
 
-Read at stop 7 of [[.claude/skills/audit/SKILL.md]] and handed whole to one fresh subagent on the most capable model, the four paths filled in. Everything below the line is the brief.
+Read at stop 7 of [[.claude/skills/audit/variants/crm.md]] and handed whole to one fresh subagent on the most capable model, the four paths filled in. Everything below the line is the brief.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: list-build
-description: "Build a company list from any source that names companies: a search by criteria, an event or exhibitor page, a fund's portfolio, a CSV or an enrichment export, a single company link, or a prompt describing a slice of the ICP. Sends the source to the cheapest tool that can read it, normalises every row to a name, a resolvable domain and one observed line, drops only what the ICP lens kills outright, reconciles against the entity pages and the CRM, and refreshes a company that already has a page through sync. Sourcing only, no judgment. Not for: the verdict, the segment, the score or the Fit Explainer (icp-qualifier), the account POV (research), contacts and angles (enrich-persona), the CRM write (sync), a document about a market rather than about companies (ingest)."
-when_to_use: "'costruisci una lista', 'trovami aziende che', 'fammi una lista di', 'aziende simili a X', 'prendi gli espositori di questa fiera', 'estrai il portfolio di questo fondo', 'ho un CSV di aziende, sistemalo', '/list-build'. Fires on a pasted CSV or enrichment export, an event or portfolio URL, a single company link, or criteria typed in chat. Not a trigger: 'qualifica questa lista' (icp-qualifier), 'processa questo report di mercato' (ingest)."
+description: "Build a company list from any source that names companies: a search by criteria, an event or exhibitor page, a fund's portfolio, a CSV, an enrichment export or LinkedIn's connections export, a single company link, or a prompt describing a slice of the ICP. Sends the source to the cheapest tool that can read it, normalises every row to a name, a resolvable domain and one observed line, drops only what the ICP lens kills outright, reconciles against the entity pages and the CRM, and refreshes a company that already has a page through sync. Sourcing only, no judgment. Not for: the verdict, the segment, the score or the Fit Explainer (icp-qualifier), the account POV (research), contacts and angles (enrich-persona), the CRM write (sync), a document about a market rather than about companies (ingest)."
+when_to_use: "'costruisci una lista', 'trovami aziende che', 'fammi una lista di', 'aziende simili a X', 'prendi gli espositori di questa fiera', 'estrai il portfolio di questo fondo', 'ho un CSV di aziende, sistemalo', 'costruisci la lista dalle mie connessioni LinkedIn', '/list-build'. Fires on a pasted CSV or enrichment export, LinkedIn's Connections.csv, an event or portfolio URL, a single company link, or criteria typed in chat. Not a trigger: 'qualifica questa lista' (icp-qualifier), 'processa questo report di mercato' (ingest)."
 goal: "One source in, one normalised and pre-filtered company list out."
 outcome: "12-workspace/01-workstreams/gtm/02-prospecting/lists/{slug}.md, one file per source, edited and never dated; the fresh firmographics of a company that already has a page handed to sync variant entity; the birth of new pages only on the operator's explicit yes. Or a STOP record in .claude/skills/list-build/memory.md"
 inputs:
@@ -53,13 +53,20 @@ The ladder is the cost, walked downward: no tool, then a structured lookup, then
 | a fund's portfolio | the Scraper's site map, then the portfolio page | Structured extraction on the same page | the map finds the page without guessing the path |
 | a page behind a click, a login or an infinite scroll | a browser | none | last rung, it costs a session |
 | a CSV, a spreadsheet or an enrichment export | no tool, parsed locally | none | the rows are already there |
+| LinkedIn's `Connections.csv`, in the data archive in `09-sources/raw/` | no tool, [[.claude/skills/list-build/scripts/linkedin_connections.py]] | the Enrichment provider, company lookup by name, for the names left unmatched | the rows are there, the domains are not |
 | a single company link | the Enrichment provider, company lookup | the Scraper on the home page | one call returns what a page read would infer |
 
 **The Enrichment provider is metered.** Over 50 rows, state the credit cost of the bulk call in chat before firing it, and prefer one bulk call to many single ones.
 
+**LinkedIn's connections.** Their list is `12-workspace/01-workstreams/gtm/02-prospecting/lists/linkedin-connections.md`, refreshed in place at every new archive. `Connections.csv` opens on a few lines of notes above its header and names each company with no domain, so the script reads it, from the zip in place: it skips to the real header, never reads the email column, sets aside a row with no company or a placeholder such as Self-employed, and matches each company by its NAME. The name is normalised, accents and punctuation dropped, lower case, a leading `the` and every legal form at the end stripped, so `Acme S.p.A.` and `ACME SRL` are one company, then compared with known name and domain pairs, cheapest first:
+
+    python3 .claude/skills/list-build/scripts/linkedin_connections.py 09-sources/raw/<archive>.zip --entities 03-entities/org --known <crm-companies.csv>
+
+`--entities` reads the title and the `domain:` anchor of every page in `03-entities/org/`. `--known` takes any CSV with a name and a domain column, saved to a temporary file outside the repo: the CRM's companies when a CRM is connected, then, for the names the run left in `unmatched`, the Enrichment provider's company lookup by name, written with the name the provider returned and never the name asked, and passed in a second run. A name equal to one domain enters with it, and stop 5 reconciles it on that domain like any other row. A name equal to two domains is `ambiguous name`, one equal to none is `no domain by name`, and both stay out: every row left out is counted by its reason, in rows, for the closing report.
+
 ### Stop 3, normalise
 
-Every row carries the company name, a resolvable domain, and one line of what was observed about it, dated with the day of the run. A candidate with no domain does not enter: it is a name, not a company, and the next skill cannot work it.
+Every row carries the company name, a resolvable domain, and one line of what was observed about it, dated with the day of the run. A candidate with no domain does not enter: it is a name, not a company, and the next skill cannot work it. From LinkedIn's connections, the domain is the one the name match found, and the observed line counts the connections at the company and names their roles.
 
 ### Stop 4, the light pre-filter
 
@@ -72,7 +79,7 @@ Two reads, in this order, and neither writes anything:
 1. `03-entities/org/`, matched on the domain and the anchors of [[03-entities/CLAUDE.md]], never on the name.
 2. The CRM, which holds the universe and answers whether the company is already there.
 
-A company already known is not sourced again: its row carries the wiki-link to its page in the `Page` column. Every candidate already has a page and no firmographic moved: `STOP: all known`, the overlap reported, nothing refreshed, no file written.
+A company already known is not sourced again: its row carries the wiki-link to its page in the `Page` column, `[[03-entities/org/{slug}/{slug}.md]]`, never a path in backticks. Every candidate already has a page and no firmographic moved: `STOP: all known`, the overlap reported, nothing refreshed, no file written.
 
 ### Stop 6, refresh what has a page, and only that
 
@@ -82,7 +89,7 @@ A company with no page does not get one here: the CRM holds the universe, and a 
 
 ### Stop 7, write, then report
 
-Write the file, run `python3 .claude/skills/brain-lint/scripts/lint.py --path <the file>`, then close in chat: the pages opened, the tool rung that answered, how many candidates the source yielded, how many the pre-filter dropped and why, how many were already known, how many pages were refreshed, and the birth question when there is one.
+Write the file, run `python3 .claude/skills/brain-lint/scripts/lint.py --path <the file>`, then close in chat: the pages opened, the tool rung that answered, how many candidates the source yielded, the rows left out by reason when the source was LinkedIn's connections, how many the pre-filter dropped and why, how many were already known, how many pages were refreshed, and the birth question when there is one.
 
 ## Output
 
@@ -108,5 +115,6 @@ Four things never enter a row: a score, a verdict, a segment label, and any CRM 
 - The general exclusions: [[01-foundations/02-audience/01-icp/exclusion-rules.md]]
 - The anchors, the matching order and when a page is born: [[03-entities/CLAUDE.md]]
 - The roles of the tools: [[.claude/tools/connections.md]]
+- LinkedIn's connections read and matched by name, and its tests: [[.claude/skills/list-build/scripts/linkedin_connections.py]]
 - The entity write: [[.claude/skills/sync/SKILL.md]]
 - Memory, learnings and STOP records: [[.claude/skills/list-build/memory.md]]

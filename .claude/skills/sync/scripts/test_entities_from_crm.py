@@ -36,6 +36,13 @@ class SlugTest(unittest.TestCase):
         for name, want in cases.items():
             self.assertEqual(ef.slug(name), want, name)
 
+    def test_italian_legal_forms_whole_or_dotted(self):
+        cases = {"Rossi Srl": "rossi", "Rossi S.r.l.": "rossi", "Bianchi SRLS": "bianchi", "Bianchi S.r.l.s.": "bianchi",
+                 "Verdi snc": "verdi", "Verdi S.n.c.": "verdi", "Neri sas": "neri", "Neri S.a.s.": "neri", "Gialli S.p.A.": "gialli",
+                 "Plan B S.r.l.": "plan-b"}
+        for name, want in cases.items():
+            self.assertEqual(ef.slug(name), want, name)
+
     def test_nameless_company_takes_its_domain_then_the_crm_id(self):
         self.assertEqual(ef.slug(None, "acme-test.fr"), "acme-test")
         self.assertEqual(ef.slug("  ", "https://www.zinc.example/"), "zinc")
@@ -77,6 +84,17 @@ class CleaningTest(unittest.TestCase):
                  "qzX Partners": "qzX Partners"}
         for name, want in cases.items():
             self.assertEqual(ef.display_name(name), want, name)
+
+    def test_italian_company_names(self):
+        cases = {"BIANCHI SRLS": "Bianchi", "Bianchi S.r.l.s.": "Bianchi", "Verdi Mario & C. snc": "Verdi Mario & C.",
+                 "Verdi Mario & C. S.n.c.": "Verdi Mario & C.", "Neri S.a.s.": "Neri"}
+        for name, want in cases.items():
+            self.assertEqual(ef.display_name(name), want, name)
+
+    def test_deal_label_drops_a_dotted_italian_legal_form(self):
+        rossi = ef.company_tokens(["Rossi Srl"], "rossi.example")
+        self.assertEqual(ef.deal_label("Rossi S.r.l. - Consulenza 2026", rossi, None), "Consulenza 2026")
+        self.assertEqual(ef.deal_label("Rossi S.n.c. - Consulenza 2026", rossi, None), "Consulenza 2026")
 
     def test_person_names_put_the_surname_typed_in_capitals_last(self):
         self.assertEqual(ef.person_name("Odile", "BRANT"), "Odile Brant")

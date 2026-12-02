@@ -16,6 +16,8 @@
     "09-stop-ambiguous-subject",
     "10-batch-mapping-before-any-page",
     "11-not-for-icp-qualifier",
-    "12-not-for-dedup"
+    "12-not-for-dedup",
+    "13-entity-contact-personal-contact-refused",
+    "14-entity-contact-no-in-verdict"
   ]
 }

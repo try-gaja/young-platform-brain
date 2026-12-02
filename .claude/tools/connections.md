@@ -54,7 +54,7 @@ Every skill that reads a website follows these rules, whatever vendor fills the 
 
 ## Reading a call corpus with the notetaker
 
-Every skill that reads recordings follows these four rules, whatever vendor fills the role. They are what onboarding 2 needs from a notetaker, and they are the whole of it: list the meetings, fetch one transcript, and give each one a stable id. A vendor whose tools do those three things works here with no adapter and no translation layer. One whose tools do not is not wired around: the operator exports the transcripts into `09-sources/raw/` and they enter as documents.
+Every skill that reads recordings follows these four rules, whatever vendor fills the role. They are what onboarding 2 needs from a notetaker, and they are the whole of it: list the meetings, fetch one transcript, and give each one a stable id. A vendor whose tools do those three things works here with no adapter and no translation layer. One whose tools do not is not wired around: the operator exports the transcripts into `09-sources/raw/`, one file per call, where `call-mining` reads them and `process-call` takes one at a time.
 
 1. **Select from the index, never by opening transcripts.** Title, date, participants and duration decide which calls matter. Reading bodies to choose costs the whole corpus to save nothing.
 2. **A transcript does not enter the conversation whole.** They run 50 to 85 KB each. Persist each one to a file, strip your own speakers and merge consecutive turns, then read the filtered version: it drops roughly 60% and keeps every counterpart word. Without this a corpus does not fit at all.

@@ -45,7 +45,7 @@ Compact-first: these files are read constantly, so verbosity here is context bur
 
 ## Format, per section
 
-`update/memory` reads this table before every write and obeys it. It lives here and not inside that skill for two reasons: three skills already consume it (`update/memory` writes, `session-end` reads the caps at its slim scan, `sift` proposes rows that end up here), and the format of a section is a property of the FILE rather than of whoever writes it. A human editing `MEMORY.md` by hand opens this door and finds the same contract.
+`update/memory` reads this table before every write and obeys it. It lives here and not inside that skill for two reasons: three skills already consume it (`update/memory` writes, `session-end` reads the caps at its slim scan, `scrutinize` hands the corrections of the week's conversations to `update/memory`), and the format of a section is a property of the FILE rather than of whoever writes it. A human editing `MEMORY.md` by hand opens this door and finds the same contract.
 
 **Hard rule: if an entry cannot be compressed to the shape its section allows, it does not belong in that section.** The detail goes to the archive beside it and the compact entry links it. Growing the shape to fit the content is how a capped table becomes unreadable, which is what happened to the pre-pivot era.
 

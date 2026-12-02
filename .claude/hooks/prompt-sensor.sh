@@ -9,7 +9,7 @@
 #
 #   1. RECORD. Every prompt to .claude/telemetry/prompts.jsonl, and a matched correction
 #      also to .claude/telemetry/auto-mistakes.jsonl. The regex says "this looks like a
-#      correction"; whether it earns a meta-rule is `sift`'s call, not this one's.
+#      correction"; whether it earns a meta-rule is the operator's call at `scrutinize`, not this one's.
 #      A hook that judges is a hook that is wrong in silence.
 #
 #   2. RECOMMEND. A greeting or a closing phrase appends a line telling the agent to

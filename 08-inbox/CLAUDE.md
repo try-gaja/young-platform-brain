@@ -76,7 +76,7 @@ Without that, the loop is blind: we would know what we accepted and never learn 
 
 The pull request is the pipe and disappears when it closes, this file is the reasoning and survives as a document. The branch carries the proposal alone so a client never holds a commit that touches `01-foundations/`.
 
-**Who calls it is read from the DESTINATION and never from a list of skills.** Any skill whose declared `outcome` lands in `08-inbox/` routes its write through the script, which today means `sift`, `ingest` and `brain-lint`. That is the rule [[.claude/skills/update/SKILL.md]] already states for the four memory homes, and it is written this way because a list of callers goes stale the day a fourth writer exists.
+**Who calls it is read from the DESTINATION and never from a list of skills.** Any skill whose declared `outcome` lands in `08-inbox/` routes its write through the script, which today means `ingest` and `brain-lint`. That is the rule [[.claude/skills/update/SKILL.md]] already states for the four memory homes, and it is written this way because a list of callers goes stale the day a fourth writer exists.
 
 The script never checks out a branch and never touches HEAD, the index or the working tree: the commit is built with plumbing from `origin/main` plus one blob, so a parallel session in the same clone sees nothing move. It bases on `origin/main` rather than local HEAD because local `main` was two commits ahead the first time it ran, and building on it would have put another session's work into a pull request meant to carry one file.
 

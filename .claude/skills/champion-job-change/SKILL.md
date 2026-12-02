@@ -1,6 +1,6 @@
 ---
 name: champion-job-change
-description: "Find the champions and customer contacts who changed company, and get each move ready to work: read the people to watch (CRM contacts in the champion role, the people of closed-won deals, the contacts of the accounts in 04-customers/), check each one for a new employer through the Enrichment provider or the Search provider, sort them by script into moved, promoted, no change and not found, and per mover give the new company, its fit handed to icp-qualifier, and a first message drafted from the templates and the persona, shown and never sent; the moves land on the entity pages and in the CRM through sync after the ok. Not for: buying signals on a set of accounts (signal-scan); one signal on one account (research, variant signal); qualifying a list (icp-qualifier); the next touch on a thread already open (outreach)."
+description: "Find the champions and customer contacts who changed company, and get each move ready to work: read the people to watch (CRM contacts in the champion role, the people of closed-won deals, the contacts of the accounts in 04-customers/), check each one for a new employer through the Enrichment provider or the Search provider, sort them by script into moved, to check, promoted, no change and not found, a move counted only on the new employer read on the person's profile or a second source and never on a different domain alone, and per mover give the new company, its fit handed to icp-qualifier, and a first message drafted from the templates and the persona, shown and never sent; the moves land on the entity pages and in the CRM through sync after the ok. Not for: buying signals on a set of accounts (signal-scan); one signal on one account (research, variant signal); qualifying a list (icp-qualifier); the next touch on a thread already open (outreach)."
 when_to_use: "'chi dei nostri champion ha cambiato lavoro?', 'controlla i cambi di lavoro dei contatti dei clienti', 'champion job change', 'i nostri champion si sono spostati?', 'segui i champion nella nuova azienda', 'chi e' andato via dai clienti questo mese?', 'qualcuno dei deal vinti ha cambiato azienda?', '/champion-job-change'. Fires on the champions in the CRM, the people of closed-won deals and the contacts of 04-customers/, on demand or on the cadence the desk declares."
 goal: "Every watched person who changed company found, with where they went, whether the new company fits and a first message ready."
 outcome: "12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-job-changes.md beside its evidence {YYYY-MM-DD}-job-changes.csv, plus the moves handed to sync (variants entity and crm) after the operator's ok, or a STOP record in .claude/skills/champion-job-change/memory.md"
@@ -42,7 +42,7 @@ The people who carried a deal for us, checked for a new employer. A champion who
 
 - Read which vendor fills the Enrichment provider and the Search provider in [[.claude/tools/connections.md]], and the web contract in [[.claude/tools/routing.md]].
 - Per person, the Enrichment provider first, by LinkedIn URL: current company, its domain, title, start date. Nothing returned, or no Enrichment provider: the Search provider on the name and the last company. An export of the Enrichment provider that the operator names is read in place of the lookups. None of the three: `STOP: no lookup tool`.
-- Write each result as one row of `12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-job-changes.csv` with the columns `name, linkedin, source, old_company, old_domain, old_title, new_company, new_domain, new_title, start_date, source_url, tool`. A field the tool did not return stays empty, never guessed.
+- Write each result as one row of `12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-job-changes.csv` with the columns `name, linkedin, source, old_company, old_domain, old_title, new_company, new_domain, new_title, start_date, source_url, tool, confirmed_by`. `source_url` is the page the new employer was read on, `confirmed_by` a second source that shows it. A field the tool did not return stays empty, never guessed.
 
 ### Stop 2, sort, by script
 
@@ -50,8 +50,9 @@ The people who carried a deal for us, checked for a new employer. A champion who
 python3 .claude/skills/champion-job-change/scripts/moves.py 12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-job-changes.csv --since {since-date}
 ```
 
-- `moved`, `promoted` (same company, new title), `same`, `not found`; a move before `since-date` (default: 30 days ago) is kept and flagged, a move with no source URL is flagged `unsourced` and never written as a fact.
-- A move read from one tool only is confirmed on the person's profile or by a second source before Stop 4; the confirmation goes in the report beside it.
+- `moved`, `to check`, `promoted` (same company, new title), `same`, `not found`; a move before `since-date` (default: 30 days ago) is kept and flagged, a move with no source URL is flagged `unsourced` and never written as a fact.
+- A different domain alone never marks a move. `moved` needs the new employer named and read on the person's own profile, or shown by a second source; a company or domain change with neither is `to check`, with what would confirm it.
+- Each `to check` row is opened on the person's profile, its experience section, or on a second source before Stop 3; what confirms it goes in `confirmed_by` and the script runs again. Still unconfirmed, it stays `to check`, reported as such and never as a move: no draft, no line on the account it left, nothing handed to sync.
 
 ### Stop 3, per mover, the work
 
@@ -102,6 +103,7 @@ Per confirmed mover, handed to `sync`:
     ## Per mover
     ### {name}, {old company} to {new company}
     New company, fit, confirmation, the draft marked not sent.
+    ## To check                the script's table: what was read, what would confirm it
     ## Promotions
     ## Accounts that lost a champion
     ## No change and not found

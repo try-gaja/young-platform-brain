@@ -70,7 +70,7 @@ with open(out, "a", encoding="utf-8", newline="\n") as f:
 # "a complex task of 5+ steps succeeded and no skill codifies it". The first two
 # parts are counted; "succeeded" is a PROXY and is declared as one: no correction
 # was captured in this run. That is weaker than success, and the candidate carries
-# the proxy in its own record so `sift` cannot present it as more than it is.
+# the proxy in its own record so no reader can present it as more than it is.
 sid = (data.get("session_id") or "")[:8]
 steps = 0
 day = root / ".claude/telemetry" / (today + ".jsonl")

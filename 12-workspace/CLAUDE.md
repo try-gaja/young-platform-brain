@@ -28,7 +28,7 @@ ONE desk, and it is the desk of whoever owns this machine. A desk is the brain a
       01-workstreams/    the departments at scale 1. One folder per standing workbench
       02-projects/       personal-scope projects, from 05-projects/_TEMPLATE/
       03-learning/       what the field taught THIS operator. Tier one of two
-      04-memory/         MEMORY.md + sessions/{YYYY-MM}/ + remaining-todos.md + archive/
+      04-memory/         MEMORY.md + sessions/{YYYY-MM}/ + remaining-todos.md + scrutiny.md + archive/
       05-inbox/          what was captured and not yet placed: seeds, notes, fragments
       06-sources/        raw/ and research/, the personal fractal of 09-sources/
 

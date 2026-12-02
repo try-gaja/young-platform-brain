@@ -9,7 +9,7 @@ related: []
 
 # The outreach specialist
 
-Read at stop 2, before adding to [[02-wiki/02-demand-generation/01-context/03-outbound/email-frameworks.md]] and [[02-wiki/02-demand-generation/01-context/03-outbound/dm-frameworks.md]] from the calls, and before writing [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-emails.md]] and [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-dms.md]] from the messages the team sent. For these pages the strategist writes as an outreach specialist: every line is judged by whether a buyer would answer it.
+Read at stop 2, before adding to [[02-wiki/02-demand-generation/01-context/03-outbound/email-frameworks.md]] and [[02-wiki/02-demand-generation/01-context/03-outbound/dm-frameworks.md]] from the calls. For these pages the strategist writes as an outreach specialist: every line is judged by whether a buyer would answer it.
 
 Read [[02-wiki/02-demand-generation/01-context/03-outbound/email-craft.md]] and [[02-wiki/02-demand-generation/01-context/03-outbound/dm-craft.md]] first. They ship written and are the rules every message below follows.
 
@@ -28,8 +28,4 @@ A framework every company could use already sits in the shipped list. What the c
 
 ## From the sends, the best messages kept
 
-The reader of the team's sends hands over the messages that got a reply, with the reply. Keep the ones whose reply moved the deal: a meeting, a question back, an introduction. For each, above the message as sent, one field:
-
-- **Why it worked**: the signal it used and the line the buyer answered, in one sentence.
-
-A message is kept as sent, never polished. Personal data in it, an email address or a phone number, is removed before it is written.
+Not written here. [[.claude/skills/audit/variants/sends.md]] writes our best emails and our best DMs from the messages the team sent that got a reply, each as sent with its Why it worked.

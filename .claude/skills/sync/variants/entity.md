@@ -23,6 +23,8 @@ Already a page: open it. No page: the gate decides whether one is born.
 
 A name mentioned is not a page. A subject earns one when a decision, a deal or a relationship depends on it, and in doubt it does not get one. An account page is born when somebody starts working the account, on one of the four events [[03-entities/CLAUDE.md]] names.
 
+**A page in `people/contacts/` is born when the person's company is one the team works**: the company has its page in `03-entities/org/`, and either the newest `[decision]` row carrying the verdict of [[.claude/skills/icp-qualifier/SKILL.md]] on its `history.md` says `in`, or the person or the company already has a record in the CRM, as a client or a deal does, read as a `crm:` anchor other than `/` on the company's page or the person's, never from a `src:` on a history row. Neither condition needs the other, so a team with no CRM gets its contact pages from the ICP alone. When the CRM row of [[.claude/tools/connections.md]] names a vendor, the person also goes to the `crm` variant, in a run of its own, and `crm:` carries the record id once it exists; with no CRM, `crm:` is `/`. A company with no page, or with neither an `in` verdict nor a CRM record: `STOP: gate not passed`, naming the company, and the route is icp-qualifier on it. A person who earns a page on another ground of [[03-entities/people/README.md]] is filed in that cluster instead.
+
 ## The contract, stop 2
 
 [[02-wiki/04-revenue-operations/01-context/01-data-model/entity-record.md]], every run. It carries the six kinds of a timeline row with the test that decides each one, where a row goes between the account and the person, the line shape, and what never enters.
@@ -35,6 +37,8 @@ One event touching both is written twice with **the same `src:`** and two texts 
 
 **Type each row** against the contract's own test, never against what the caller called it. The two that fail in the field: something WE did filed as `[signal]`, and what they told us about their own timeline filed as `[decision]`. What they undertake is a `[decision]` that names them as the one obliged. A `[fact]` passes the four questions of [[03-entities/org/_TEMPLATE/history.md]] before it is written.
 
+**Check a contact page for a personal contact** before every write to a page in `people/contacts/`: save the page as it will read after the write to a temporary file outside the repo, then run `python3 .claude/skills/sync/scripts/privacy_check.py <file>`. It flags only a personal contact: an email on a private mail provider (Gmail, Hotmail, Libero, Yahoo, iCloud, Outlook.com, Virgilio, Tiscali and the others it lists), and a phone with no company label right before it on its line. A work email on the company's domain and a company phone labelled as such, `switchboard: +39 02 1234 5678`, are the base the page needs and always pass. Exit 1 refuses the write: `STOP: personal contact`, each value named in chat, and the page is written only without them, once the check exits 0. The STOP record in [[.claude/skills/sync/memory.md]] names the kind found and never the value.
+
 ## The write, stop 5
 
 | Item | Home, org | Home, person |
@@ -43,7 +47,7 @@ One event touching both is written twice with **the same `src:`** and two texts 
 | why they matter to us | § Relevance | not applicable |
 | timeline rows, the six kinds, each with `src:` | `history.md`, append-only, newest first | `{slug}.md` § History |
 | where we stand and what we wait for | § State, rewritten in place, opening `As of YYYY-MM-DD`, no CRM field | § State, the same rules |
-| anchors | § Anchors: `linkedin:`, `domain:`, `crm:` | § Anchors: `linkedin:`, `org:`, `crm:`; on a team record `linkedin:`, `hr:` |
+| anchors | § Anchors: `linkedin:`, `domain:`, `crm:` | § Anchors: `linkedin:`, `org:`, `crm:`, and on a contact the work email and the company phone when the source holds them, never a join key; on a team record `linkedin:`, `hr:` |
 | roster | `org-chart.md`, wiki-linked when the person has a page | not applicable |
 
 A durable fact is a `[fact]` row dated the day we learned it, never a section of its own, and § Summary is rewritten from the newest one. § State is rewritten in the same write that adds an `[outcome]` or a `[decision]` row.
@@ -88,6 +92,7 @@ The [[log.md]] event line and the [[index.md]] catalog entry ship in the same wr
 ## STOP records of this variant
 
 - `STOP: notability` the subject does not earn a page. The fact stays in its source.
+- `STOP: personal contact` the privacy check found a private email or a private phone on a contact page. Nothing is written until it is removed.
 - `STOP: cluster move` a person's relationship changed. The move is proposed with the readers of the old path listed, and executed by a human.
 - `STOP: mapping unconfirmed` a batch was asked for before the operator confirmed how the CRM tells a current client from a former one.
 - `STOP: no source` in a batch: the audit's source page for the snapshot date does not exist.
@@ -101,4 +106,6 @@ The [[log.md]] event line and the [[index.md]] catalog entry ship in the same wr
 - The six kinds and the four questions before a `[fact]`: [[03-entities/org/_TEMPLATE/history.md]]
 - Person page, its sections and its clusters: [[03-entities/people/_TEMPLATE/README.md]], [[03-entities/people/README.md]]
 - The batch script and its tests: [[.claude/skills/sync/scripts/entities_from_crm.py]]
+- The privacy check run before a contact page, and its tests: [[.claude/skills/sync/scripts/privacy_check.py]]
+- The verdict a contact page is born on: [[.claude/skills/icp-qualifier/SKILL.md]]
 - The shared stops this variant plugs into: [[.claude/skills/sync/SKILL.md]]

@@ -23,7 +23,8 @@ from winloss import last_stage_before_lost
 
 ACTIVE_DAYS = 365
 SILENT_DAYS = 90
-LEGAL_FORMS = {"sa", "sas", "sasu", "sarl", "srl", "spa", "sl", "ltd", "limited", "inc", "gmbh", "se", "sca", "plc", "llc", "bv", "ag", "nv"}
+LEGAL_FORMS = {"sa", "sas", "sasu", "sarl", "srl", "srls", "spa", "snc", "sl", "ltd", "limited", "inc", "gmbh", "se", "sca", "plc", "llc",
+               "bv", "ag", "nv"}
 FREE_MAIL = re.compile(r"^(gmail|googlemail|hotmail|outlook|live|yahoo|icloud|aol|gmx|proton|protonmail)\.")
 COMMON_CAPS = {"DATA", "TOP", "DAYS"}
 GROUP_WORDS = {"group", "groupe", "grupo", "gruppo"}
@@ -50,9 +51,20 @@ def slug(name, domain=None, cid=None, crm="crm") -> str:
     tokens = [t for t in re.split(r"[^a-z0-9]+", base) if t]
     if tokens[-2:] == ["s", "a"]:
         tokens = tokens[:-2]
+    tokens = dotted_form(tokens)
     while len(tokens) > 1 and tokens[-1] in LEGAL_FORMS:
         tokens.pop()
     return "-".join(tokens) or f"{crm}-{cid}"
+
+
+def dotted_form(tokens: list) -> list:
+    """A legal form written with dots (s.r.l.s., s.n.c., s.p.a.) splits into single letters: the trailing run of letters
+    that spells one becomes that one token, so it is recognised like the form written whole."""
+    for n in (4, 3, 2):
+        tail = tokens[-n:]
+        if len(tail) == n and all(len(t) == 1 for t in tail) and "".join(tail) in LEGAL_FORMS:
+            return tokens[:-n] + ["".join(tail)]
+    return tokens
 
 
 def status(won_dates: list, today: datetime.date, active_days: int = ACTIVE_DAYS, active_company: Optional[bool] = None) -> str:
@@ -163,7 +175,7 @@ def company_tokens(names: list, domain: str) -> set:
 
 
 def names_company(part: str, tokens: set) -> bool:
-    raw = [w for w in re.split(r"[^a-z0-9]+", norm(part).replace("'", "")) if w]
+    raw = dotted_form([w for w in re.split(r"[^a-z0-9]+", norm(part).replace("'", "")) if w])
     words = [w for w in raw if w not in ("s", "a", "l")]
     if raw and not words:
         return True

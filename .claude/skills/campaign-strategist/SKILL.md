@@ -43,7 +43,7 @@ Open one page at a time, and take only what this segment needs:
 7. [[02-wiki/02-demand-generation/01-context/02-signals/buying-triggers.md]]: the events that open the window and can be detected from outside, and the events that close it.
 8. [[02-wiki/02-demand-generation/01-context/03-outbound/outreach-playbook.md]]: the channel principles and the opening altitude table.
 9. [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-emails.md]]: the emails that worked on this segment or these personas, and why.
-10. The other files in `campaigns/` on this segment: their result, when one was written.
+10. The other files in `campaigns/` on this segment: their `## Result` section, written by `campaign-review`, when one was written.
 
 Compact the ten into a brief of at most 15 lines before deciding anything: every later stop works from the brief. Log each page opened, and each page skipped because it is still a skeleton (its guidance block, its placeholder rows) or missing. A skipped page never stops the run: the decision it would have fed takes the generic default below, and the file closes on a line naming the page.
 

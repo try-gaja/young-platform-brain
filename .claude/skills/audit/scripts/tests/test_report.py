@@ -260,18 +260,21 @@ class ReportTest(unittest.TestCase):
         clean["profile"]["deals"]["sales_pipeline"]["stale_open"] = 0
         self.assertIn("Reliability: reliable. No open deal has been silent", report.audit_report(clean, SCOPE))
 
-    def test_dates_inline_dd_mm(self):
-        self.assertIn("16-10", self.text)
+    def test_dates_inline_dd_mm_yyyy(self):
+        """Every date the report prints carries its year: no day and month stand alone."""
+        self.assertIn("16-10-2026", self.text)
         self.assertIsNone(ISO.search(self.text))
+        self.assertNotRegex(re.sub(r"\b\d{2}-\d{2}-\d{4}\b", " ", self.text), r"\b\d{2}-\d{2}\b")
         self.assertIn("Read on 2026-10-16", self.source)
 
     def test_source_dates_are_iso(self):
-        """The source page under 09-sources/ is a durable page and carries YYYY-MM-DD; the report keeps its inline DD-MM."""
+        """The source page under 09-sources/ is a durable page and carries YYYY-MM-DD; the report keeps its inline DD-MM-YYYY."""
         self.assertIn("Your HubSpot as it stood on 2026-10-16, the New Business pipeline", self.source)
         self.assertIn("Every number in this section is a count of your CRM on 2026-10-16.", self.source)
         self.assertNotRegex(ISO.sub(" ", self.source), r"\b\d{2}-\d{2}\b")
-        self.assertIn("Your HubSpot as it stood on 16-10, the New Business pipeline", self.text)
-        self.assertEqual((report.iso_day("2026-10-16"), report.ddmm("2026-10-16")), ("2026-10-16", "16-10"))
+        self.assertIn("Your HubSpot as it stood on 16-10-2026, the New Business pipeline", self.text)
+        self.assertEqual((report.iso_day("2026-10-16"), report.ddmmyyyy("2026-10-16")), ("2026-10-16", "16-10-2026"))
+        self.assertEqual(report.ddmmyyyy("2025-03-12T09:30:00Z"), "12-03-2025")
 
     def test_window_months_are_named(self):
         self.assertIn("October 2025 to September 2026", self.text)
@@ -425,7 +428,7 @@ class ReportTest(unittest.TestCase):
         d["baseline"]["all"]["win_rate_by_close_year"] = {"2026": wl(1, 7)}
         d["winloss"]["closed"] = {"won": 1, "lost": 7}
         text, k = report.audit_report(d, SCOPE), kpis.render(d["baseline"], d["winloss"])
-        self.assertIn("By year of close: 13% in 2026 up to 16-10.", text)
+        self.assertIn("By year of close: 13% in 2026 up to 16-10-2026.", text)
         self.assertIn("13% over all closed deals", text)
         self.assertIn("2026 up to 2026-10-16 13% (1 won, 7 lost)", k)
         self.assertIn("1 won and 7 lost, 13% won", k)
@@ -510,8 +513,8 @@ class WordingTest(unittest.TestCase):
     def test_the_partial_year_is_marked(self):
         """The snapshot's own year has not ended: its close-year and creation-year figures say up to when."""
         text, src, k = report.audit_report(DERIVED, SCOPE), report.source(DERIVED, SCOPE), kpis.render(DERIVED["baseline"], DERIVED["winloss"])
-        self.assertIn("By year of close: 63% in 2025, 41% in 2026 up to 16-10.", text)
-        self.assertIn("30 deals created in 2026 up to 16-10, of which", text)
+        self.assertIn("By year of close: 63% in 2025, 41% in 2026 up to 16-10-2026.", text)
+        self.assertIn("30 deals created in 2026 up to 16-10-2026, of which", text)
         self.assertIn("41% in 2026 up to 2026-10-16", src)
         self.assertIn("2026 up to 2026-10-16 41% (9 won, 13 lost)", k)
 

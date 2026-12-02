@@ -33,7 +33,7 @@ related: []
 
 | Stage | Where it lives | Who moves it |
 |---|---|---|
-| 1. Heard on a call and captured | the learning folder of objections, [[06-learning/CLAUDE.md]] | `process-call`, at the moment it happens |
+| 1. Heard on a call and captured | the learning folder of objections, [[06-learning/CLAUDE.md]] | `call-mining`, at its weekly run over the calls |
 | 2. Counted when a second company raises it | the same folder | `distil`, variant `learning`, on its cadence |
 | 3. Published here, ranked and answered | this page | the owner of this page, in the same pass |
 

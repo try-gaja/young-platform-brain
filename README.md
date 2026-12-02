@@ -13,7 +13,7 @@ Its first onboarding step is done: gaja wrote it from the company's public sourc
 ## What you can do with it
 
 - **Prepare a call in two minutes.** `research` reads the account's state, its dated history, the people involved and the questions still open, and writes the brief for that deal stage.
-- **Process a call once.** `process-call` writes the summary, adds what happened to the account's history, updates the CRM, and keeps the objections, the buyer's words and the content ideas for later.
+- **Process a call once.** `process-call` writes the summary, adds what happened to the account's history, updates the CRM, and keeps the content ideas for later. Once a week `call-mining` reads the calls and keeps the objections, the buyer's words and what they asked for.
 - **Go from a list to a first message.** `list-build`, `icp-qualifier`, `research`, `enrich-persona` and `outreach` run in sequence, and an account that fails the ICP stops before anyone researches it.
 - **Write posts from what the field says.** `content-plan` turns the questions and objections heard in calls into a plan, `write` drafts in your voice, `post-performance-track` reads how each post did.
 - **Ask the brain.** `query` answers from your pages, names the ones it used and says what it does not know.

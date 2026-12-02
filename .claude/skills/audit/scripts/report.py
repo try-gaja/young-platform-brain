@@ -37,9 +37,9 @@ def counts(c: dict) -> str:
     return s + (f", {p}% won" if p is not None else "")
 
 
-def ddmm(iso: str) -> str:
-    """The inline date of the audit report, the document the client reads: DD-MM."""
-    return datetime.date.fromisoformat(iso[:10]).strftime("%d-%m")
+def ddmmyyyy(iso: str) -> str:
+    """The inline date of the audit report, the document the client reads: DD-MM-YYYY, day first and never without its year."""
+    return datetime.date.fromisoformat(iso[:10]).strftime("%d-%m-%Y")
 
 
 def iso_day(iso: str) -> str:
@@ -100,7 +100,7 @@ def vendor(scope: dict) -> str:
 class Ctx:
     """The derived values a section reads, with the names the templates use."""
 
-    def __init__(self, derived: dict, scope: dict, dates=ddmm, rules: str = "the source page of this audit lists"):
+    def __init__(self, derived: dict, scope: dict, dates=ddmmyyyy, rules: str = "the source page of this audit lists"):
         self.d, self.scope, self.rules = derived, scope, rules
         self.p, self.b, self.w, self.pe, self.t = (derived[k] for k in ("profile", "baseline", "winloss", "people", "tables"))
         self.pipeline = self.b["sales_pipeline"]

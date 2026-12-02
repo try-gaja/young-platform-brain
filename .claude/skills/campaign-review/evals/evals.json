@@ -1,0 +1,13 @@
+{
+  "skill": "campaign-review",
+  "version": 1,
+  "status": "3 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "run": "claude plugin eval <plugin root> --scaffold --allow-tools Bash,Write,Edit",
+  "note": "Three cases written at birth on 2026-12-02, not yet run: two campaigns read from a sequencer export and the reply classes, with the verdicts by script and the result written into each campaign file while the proposals wait for the ok; the STOP on no data; the Not-for case routed to reply-handler.",
+  "cases": [
+    "01-verdicts-into-campaign-files",
+    "02-no-data-stop",
+    "03-not-for-reply-handling"
+  ]
+}

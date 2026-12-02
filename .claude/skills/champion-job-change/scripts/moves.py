@@ -1,9 +1,14 @@
-"""Sort the people checked into movers, promotions, no change and not found. Reads a CSV, never the network.
+"""Sort the people checked into movers, moves to check, promotions, no change and not found. Reads a CSV, never the network.
 
 Columns: name, linkedin, source, old_company, old_domain, old_title, new_company, new_domain, new_title,
-start_date, source_url, tool.
+start_date, source_url, tool, and confirmed_by when a second source was read (optional).
 - source says why the person is watched: champion, closed-won or customer.
-- moved      the new domain differs from the old one, or the company name differs when a domain is missing
+- source_url is the page the new employer was read on; confirmed_by a second source that shows it.
+- moved      the new domain differs from the old one, or the company name differs when a domain is missing,
+             AND the new employer is named and read on the person's own profile (source_url is their
+             linkedin) or shown by a second source (confirmed_by)
+- to check   the same difference with neither, or a domain that changed under the same company name:
+             a different domain alone never marks a move
 - promoted   same company, a different title
 - same       same company, same title or no title read
 - not found  no current company read
@@ -21,6 +26,7 @@ import sys
 
 COLUMNS = ("name", "linkedin", "source", "old_company", "old_domain", "old_title", "new_company", "new_domain",
            "new_title", "start_date", "source_url", "tool")
+OPTIONAL = ("confirmed_by",)
 LEGAL = re.compile(r"\b(s\.?p\.?a|s\.?r\.?l|inc|ltd|llc|gmbh|sas|sa|bv|ag|plc|limited|group)\b\.?", re.I)
 
 
@@ -40,16 +46,46 @@ def title(value):
     return re.sub(r"\s+", " ", (value or "").strip().lower())
 
 
+def same_url(a, b):
+    key = lambda v: re.sub(r"^([a-z]+://)?(www\.)?", "", (v or "").strip().lower()).rstrip("/")
+    return bool(key(a)) and key(a) == key(b)
+
+
+def is_url(value):
+    return (value or "").strip().lower().startswith(("http://", "https://"))
+
+
+def same_name(row):
+    return bool(company(row["old_company"])) and company(row["old_company"]) == company(row["new_company"])
+
+
+def confirmed(row):
+    """A named new employer, read on the person's own profile or shown by a second source."""
+    if not row["new_company"].strip():
+        return False
+    on_profile = same_url(row["source_url"], row["linkedin"])
+    second = is_url(row["confirmed_by"]) and not same_url(row["confirmed_by"], row["source_url"])
+    return on_profile or second
+
+
+def what_confirms(row):
+    if same_name(row):
+        return "only the domain changed, the company name did not"
+    if not row["new_company"].strip():
+        return "no employer named, only a domain"
+    return "the employer on the profile, or a second source"
+
+
 def classify(row):
     if not (row["new_company"].strip() or row["new_domain"].strip()):
         return "not found"
     old_d, new_d = domain(row["old_domain"]), domain(row["new_domain"])
     if old_d and new_d:
-        moved = old_d != new_d
+        changed = old_d != new_d
     else:
-        moved = company(row["old_company"]) != company(row["new_company"])
-    if moved:
-        return "moved"
+        changed = company(row["old_company"]) != company(row["new_company"])
+    if changed:
+        return "moved" if confirmed(row) and not same_name(row) else "to check"
     if row["new_title"].strip() and title(row["new_title"]) != title(row["old_title"]):
         return "promoted"
     return "same"
@@ -79,8 +115,8 @@ def main():
         missing = [c for c in COLUMNS if c not in (reader.fieldnames or [])]
         if missing:
             sys.exit(f"moves.py: missing columns {', '.join(missing)}")
-        rows = [{k: (r.get(k) or "") for k in COLUMNS} for r in reader]
-    groups = {"moved": [], "promoted": [], "same": [], "not found": []}
+        rows = [{k: (r.get(k) or "") for k in COLUMNS + OPTIONAL} for r in reader]
+    groups = {"moved": [], "to check": [], "promoted": [], "same": [], "not found": []}
     for row in rows:
         groups[classify(row)].append(row)
     print("Checked: " + ", ".join(f"{len(v)} {k}" for k, v in groups.items()) + f", {len(rows)} in all")
@@ -88,6 +124,9 @@ def main():
         "moved": ("| Person | Watched as | Was at | Now at | Domain | Title | Since | Source | Flags |",
                   lambda r: [r["name"], r["source"], r["old_company"], r["new_company"], domain(r["new_domain"]),
                              r["new_title"], r["start_date"], r["source_url"], flags(r, since)]),
+        "to check": ("| Person | Watched as | Was at | Now at, as read | Domain | Source | What would confirm it |",
+                     lambda r: [r["name"], r["source"], r["old_company"], r["new_company"] or "/",
+                                domain(r["new_domain"]) or "/", r["source_url"] or "/", what_confirms(r)]),
         "promoted": ("| Person | Watched as | At | Was | Now | Since | Source | Flags |",
                      lambda r: [r["name"], r["source"], r["old_company"], r["old_title"], r["new_title"],
                                 r["start_date"], r["source_url"], flags(r, since)]),

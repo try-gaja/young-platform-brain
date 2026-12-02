@@ -75,7 +75,7 @@ Day one of the engagement.
 
 Setup and first contact with the real product. The blocks above carry it: `## Adoption` is the substance and `## Account health` is the read.
 
-**Extra field**: requests and gaps, what they asked for that does not exist. Each one is a feature request and goes to the leg below.
+**Extra field**: requests and gaps, what they asked for that does not exist. Each one is a feature request: it stays in the summary, and `call-mining` writes it to the feature requests at its weekly run.
 
 ## training
 
@@ -138,12 +138,8 @@ A recurring session with a live client that is neither kickoff, onboarding nor t
 |---|---|
 | summary, sync/entity, log and index | always |
 | `sync/crm` | the call log and the contact next steps only. **No stage move**: a client is not in the deal pipeline, and an expansion is a NEW deal proposed and never opened automatically |
-| feature request | to `06-learning/product/feature-requests/{YYYY-MM}-feature-requests.md`, append-only, company tier, each item dated and carrying the client name |
-| voice of customer | to `06-learning/voice-of-the-market/voice-of-customer/{YYYY-MM}-voice-of-customer.md`, append-only. A live client saying what the product is for is the highest-grade voice of customer we get |
-| objections | **normally off.** Delivery friction from somebody who already bought is not resistance to buying, and putting it in the objections log corrupts a file whose only value is counting what prospects say before they sign |
 | company decision, company memory, knowledge proposal | only when decisive, and through chat |
 | seeds | at most two, lookup first |
-| competitive | to `06-learning/competition/competition-encountered/{YYYY-MM}-competition-encountered.md`, only if `## Market read` opened |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 
 ## What this schema does not do
@@ -158,5 +154,4 @@ A recurring session with a live client that is neither kickoff, onboarding nor t
 - The three shared blocks: [[.claude/skills/process-call/schemas/market-read.md]], [[.claude/skills/process-call/schemas/pitch-response.md]] and [[.claude/skills/process-call/schemas/referrals.md]]
 - Delivery method, the clock of the METHOD and not of the instance: [[02-wiki/05-customer-success/README.md]]
 - The engagement instance, one folder per client: [[04-customers/CLAUDE.md]]
-- The company learning files, feature requests and voice of customer: [[06-learning/CLAUDE.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]

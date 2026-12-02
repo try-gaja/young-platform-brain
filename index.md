@@ -261,11 +261,12 @@ There is no second index. On a case-insensitive filesystem INDEX.md and index.md
 | Skill | Does | Status |
 |---|---|---|
 | [[.claude/skills/account-tiering/SKILL.md\|account-tiering]] | Tier every account by fit and engagement | draft |
-| [[.claude/skills/audit/SKILL.md\|audit]] | Audit a connected CRM and hand on its starting numbers | draft |
+| [[.claude/skills/audit/SKILL.md\|audit]] | Read what the company's own systems hold | draft |
 | [[.claude/skills/brain-fill/SKILL.md\|brain-fill]] | Write the brain pages of the complete-your-brain project from the evidence file a... | draft |
 | [[.claude/skills/brain-lint/SKILL.md\|brain-lint]] | Audit the brain and report what is broken | active |
-| [[.claude/skills/call-mining/SKILL.md\|call-mining]] | Mine a back catalogue of recorded calls for the your-calls ticket of the... | draft |
-| [[.claude/skills/call-review/SKILL.md\|call-review]] | Coach one sales call from its transcript against the team's discovery method | draft |
+| [[.claude/skills/call-mining/SKILL.md\|call-mining]] | Mine the recorded calls for what buyers said and land it in the learning folder | draft |
+| [[.claude/skills/call-review/SKILL.md\|call-review]] | Coach one sales call from its transcript against the team's method for the call's stage | draft |
+| [[.claude/skills/campaign-review/SKILL.md\|campaign-review]] | Review the outbound campaigns that ran | draft |
 | [[.claude/skills/campaign-strategist/SKILL.md\|campaign-strategist]] | Build the outbound campaign strategy for one segment | draft |
 | [[.claude/skills/capture/SKILL.md\|capture]] | Drain the two Apple Notes on the operator's phone | draft |
 | [[.claude/skills/champion-job-change/SKILL.md\|champion-job-change]] | Find the champions and customer contacts who changed company | draft |
@@ -273,6 +274,7 @@ There is no second index. On a case-insensitive filesystem INDEX.md and index.md
 | [[.claude/skills/competitor-watch/SKILL.md\|competitor-watch]] | Keep the competitor pages true once the brain runs | draft |
 | [[.claude/skills/content-plan/SKILL.md\|content-plan]] | Plan the next post and specify it completely | draft |
 | [[.claude/skills/crm-hygiene/SKILL.md\|crm-hygiene]] | Keep the CRM up to date on a batch the operator names (the last N days | draft |
+| [[.claude/skills/customer-handoff/SKILL.md\|customer-handoff]] | Hand a won deal to delivery | draft |
 | [[.claude/skills/daily-brief/SKILL.md\|daily-brief]] | Brief the operator on the day | draft |
 | [[.claude/skills/dedup/SKILL.md\|dedup]] | Find the records that are the same subject twice | draft |
 | [[.claude/skills/design/SKILL.md\|design]] | Design a LinkedIn visual in the company's visual system | draft |
@@ -301,16 +303,15 @@ There is no second index. On a case-insensitive filesystem INDEX.md and index.md
 | [[.claude/skills/proposal-builder/SKILL.md\|proposal-builder]] | Build the commercial proposal | draft |
 | [[.claude/skills/query/SKILL.md\|query]] | Answer a question from the brain | active |
 | [[.claude/skills/recap/SKILL.md\|recap]] | Draft the follow-up emails after a sales call | draft |
-| [[.claude/skills/reconcile/SKILL.md\|reconcile]] | Score the automatic capture lane against the curated one over a closed week | draft |
 | [[.claude/skills/renewal-radar/SKILL.md\|renewal-radar]] | Scan the customer base for the renewals in a window (asked | draft |
 | [[.claude/skills/reply-handler/SKILL.md\|reply-handler]] | Classify the replies to a campaign and draft the answer to each | draft |
 | [[.claude/skills/research/SKILL.md\|research]] | Build the reading of one account before the team acts on it | draft |
 | [[.claude/skills/save/SKILL.md\|save]] | Persist content that ALREADY EXISTS in this chat (a query answer | draft |
 | [[.claude/skills/scout/SKILL.md\|scout]] | Research one company on the public web and bring back evidence | draft |
+| [[.claude/skills/scrutinize/SKILL.md\|scrutinize]] | Scrutinize the week's conversations with Claude and hand every lesson to the file that... | draft |
 | [[.claude/skills/seo-audit/SKILL.md\|seo-audit]] | Audit the company's own website for search and for AI answers | draft |
 | [[.claude/skills/session-end/SKILL.md\|session-end]] | Close a session with one weight and no other | active |
 | [[.claude/skills/session-start/SKILL.md\|session-start]] | Open a work session against the day journal | active |
-| [[.claude/skills/sift/SKILL.md\|sift]] | Read the sensor exhaust in .claude/telemetry/ and turn it into typed proposals | draft |
 | [[.claude/skills/signal-scan/SKILL.md\|signal-scan]] | Scan a set of accounts for buying signals and return them ranked | draft |
 | [[.claude/skills/slack/SKILL.md\|slack]] | Publish one formatted message to a Slack channel and keep its twin in the repo | draft |
 | [[.claude/skills/sync/SKILL.md\|sync]] | Write a payload another skill produced into the store of record that owns it | draft |
@@ -323,6 +324,9 @@ There is no second index. On a case-insensitive filesystem INDEX.md and index.md
 - [[.claude/skills/account-tiering/schemas/inputs.md]] , The two inputs of tiering.py, field by field
 - [[.claude/skills/audit/prompts/number-check.md]] , Brief of the subagent that recomputes the report's numbers
 - [[.claude/skills/audit/schemas/crm-patterns.md]] , What a CRM's numbers show that its fields do not say
+- [[.claude/skills/audit/variants/crm.md]] , CRM variant: the CRM read once, numbers and report
+- [[.claude/skills/audit/variants/data-model.md]] , Data-model variant: the CRM's structure into its pages
+- [[.claude/skills/audit/variants/sends.md]] , Sends variant: the messages that got a reply, as sent
 - [[.claude/skills/brain-fill/prompts/audience.md]] , What to find for each audience page, and how to deduce it
 - [[.claude/skills/brain-fill/prompts/demand-generation.md]] , Demand generation pages, ideated where nothing is given
 - [[.claude/skills/brain-fill/prompts/editorial-calendar.md]] , The editorial calendar, guided into ninety days
@@ -332,8 +336,8 @@ There is no second index. On a case-insensitive filesystem INDEX.md and index.md
 - [[.claude/skills/brain-fill/prompts/strategist.md]] , Who brain-fill is when it writes, and how it decides
 - [[.claude/skills/brain-fill/schemas/page-sources.md]] , Which ticket, skill and source fill each page
 - [[.claude/skills/brain-lint/schemas/checks.md]] , The brain-lint checks: what runs as code, what by reading
-- [[.claude/skills/call-mining/prompts/what-to-hand-over.md]] , What call-mining looks for per page, and what it hands on
-- [[.claude/skills/call-mining/schemas/questions.md]] , The nine questions call-mining asks a call corpus
+- [[.claude/skills/call-mining/prompts/what-to-hand-over.md]] , What call-mining looks for per page, and who writes it
+- [[.claude/skills/call-mining/schemas/questions.md]] , The questions call-mining asks the calls of a run
 - [[.claude/skills/competitor-watch/prompts/research-brief.md]] , The brief handed to one competitor research agent
 - [[.claude/skills/competitor-watch/prompts/spot-brief.md]] , The brief handed to one spot agent, one keyword family
 - [[.claude/skills/competitor-watch/schemas/evidence-format.md]] , The shape of a competitor evidence file
@@ -417,6 +421,7 @@ There is no second index. On a case-insensitive filesystem INDEX.md and index.md
 - [[.claude/skills/write/variants/post.md]] , Post variant: the plan becomes a publishable draft
 - [[.claude/sops/content-chain.md]] , The chain from a seed to a measured post
 - [[.claude/sops/deal-chain.md]] , The chain from a deal record to a close
+- [[.claude/sops/learning-chain.md]] , The weekly chain that makes the brain learn
 - [[.claude/sops/onboarding-chain.md]] , The chain from a website to a brain that sells
 - [[.claude/sops/productivity-chain.md]] , From a phone note to an approved project
 - [[.claude/sops/prospecting-chain.md]] , The chain from a source to a booked call

@@ -31,7 +31,7 @@ A near-identical meta-rule gets its trigger sharpened rather than a second row. 
 
 **A correction is two writes in one bundle**, as the section "The dual write on a mistake" of [[07-memory/CLAUDE.md]] says: the compact row in the operator's Mistakes log, meta-rule and trigger, the trigger a condition and never a story, and the full case in `12-workspace/04-memory/archive/mistakes/{YYYY-MM}.md`. Without the second, the rows grow into paragraphs; without the first, nothing is enforceable at write time.
 
-A mistake written here is `trust: trusted` from birth: it passed through the person who made the correction and through a wording they could see. A mistake proposed by [[.claude/skills/sift/SKILL.md]] from sensor exhaust starts `trust: candidate` and reaches the table only through the inbox, so [[.claude/skills/reconcile/SKILL.md]] can score one lane against the other.
+A mistake written here is `trust: trusted` from birth: it passed through the person who made the correction and through a wording they could see. A mistake [[.claude/skills/scrutinize/SKILL.md]] finds in a past conversation is written here only on the operator's yes at its stop 3, so it is `trust: trusted` the same way.
 
 **Then the cap**, read from the section "Caps" of [[07-memory/CLAUDE.md]]. Count the current rows and carry the state into the confirmation, `[12/25]`. One below the cap: write and flag. At the cap: `STOP: cap reached`, propose archiving first and write nothing yet. A rule already internalized, or one a check now enforces, moves to the archive with what replaced it.
 
@@ -49,5 +49,4 @@ A mistake written here is `trust: trusted` from birth: it passed through the per
 - The two levels, the caps, the row shapes and the dual write: [[07-memory/CLAUDE.md]]
 - The company memory file: [[07-memory/MEMORY.md]]
 - The decision file and its sections: [[07-memory/decisions/README.md]]
-- The other lane, born candidate: [[.claude/skills/sift/SKILL.md]]
-- The scorer that reads the two grades: [[.claude/skills/reconcile/SKILL.md]]
+- The weekly reader of the past conversations, which hands its corrections here: [[.claude/skills/scrutinize/SKILL.md]]

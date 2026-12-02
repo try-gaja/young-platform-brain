@@ -24,7 +24,7 @@ related: []
 | # | Skill | Produces, and where it lands | Skip condition |
 |---|---|---|---|
 | 1 | `research/meeting-prep` | the two-minute brief: hypothesis, attendees mapped to their seats, discovery questions, likely objections, red flags. At `03-pipeline/{slug}/` on the desk | never skipped on a first call. On a recurring call inside a live thread the brief is the DELTA since the last one, not a rebuild |
-| 2 | `process-call` | the dated summary in `09-sources/call-summaries/`, then the propagation bundle the skill declares: entity page, typed `history.md`, CRM, the desk learning registers, the content seeds | the conversation left no transcript and no notes. A call nobody recorded still owes the entity a typed line |
+| 2 | `process-call` | the dated summary in `09-sources/call-summaries/`, then the propagation bundle the skill declares: entity page, typed `history.md`, CRM, the content seeds. The learnings of the call wait for the weekly `call-mining` run | the conversation left no transcript and no notes. A call nobody recorded still owes the entity a typed line |
 | 3 | `recap` | the recap drafts within 30 minutes of the call: the group email on the recap template, the single-thread note, the above-the-line note. Never sent by a skill | the call was internal, or the next step was agreed live and needs no written record on their side |
 | 4 | `next-move/sales` | the next move on the deal, in chat: the gap to advance, the multi-thread map, the move for the scenario in front of it | not a linear stop. It fires on a CADENCE and on an EVENT, never because stop 3 finished |
 | 5 | `win-loss/deal` | one read of the deal, dated by its close, in `06-learning/win-loss/win-reasons/` or `loss-reasons/` | the deal is not closed. It fires once, at Closed Won or Closed Lost, and never mid-cycle |
@@ -35,10 +35,10 @@ related: []
 
 They take no handoff from the stop before them, so they sit outside the numbered list:
 
-- `call-review`, after stop 2, on the same transcript: the call coached against the discovery script and the qualification method.
+- `call-review`, after stop 2, on the same transcript: the call coached against the method for its stage, the discovery script and the qualification method on a discovery call.
 - `proposal-builder`, when stop 4 names the proposal or the RFP answer as the move.
 - `forecast` and `one-to-one-prep`, on the manager's cadence beside stop 4.
-- `renewal-radar`, then `churn-prevent` for a customer at risk, after the Closed Won exit.
+- `customer-handoff` at the Closed Won exit, which writes the charter, then `renewal-radar`, and `churn-prevent` for a customer at risk.
 
 ## 3. sync/crm, the same write layer
 

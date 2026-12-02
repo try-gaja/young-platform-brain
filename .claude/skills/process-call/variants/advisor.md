@@ -96,13 +96,12 @@ A recurring open check-in where they set the agenda.
 | Leg | Behaviour |
 |---|---|
 | summary, sync/entity, log and index | always |
-| `## Market read` to `06-learning/competition/competition-encountered/` | on `courting` always, elsewhere when the block opened |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | company decision | only when a ruling was actually taken by us in the room. An advisor recommending something is not a decision |
 | company memory | an open strategic question they raised that we could not answer |
 | knowledge proposal | only decisive |
 | seeds | at most two, lookup first. An advisor call is one of the richest sources |
-| `sync/crm`, objections, VoC, feature request | off |
+| `sync/crm` | off |
 
 ## What this schema does not do
 
@@ -117,4 +116,3 @@ A recurring open check-in where they set the agenda.
 - Who the call hands us to work next: [[.claude/skills/process-call/schemas/referrals.md]]
 - The sibling type this one is bounded against: [[.claude/skills/process-call/variants/internal.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]
-- The month files the market read is appended to: [[06-learning/CLAUDE.md]]

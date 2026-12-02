@@ -62,10 +62,9 @@ Recurring, no specific ask on the table.
 | summary, log and index | always |
 | `sync/entity` | the person, plus one row per named lead. Notability gated per subject |
 | seeds | at most two, lookup first |
-| `## Market read` to `06-learning/competition/competition-encountered/` | when the block opened |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | knowledge proposal | rare, only decisive |
-| `sync/crm`, objections, VoC, feature request, company decision | off |
+| `sync/crm`, company decision | off |
 
 ## What this schema does not do
 
@@ -79,4 +78,3 @@ Recurring, no specific ask on the table.
 - Competitive alternative and market intel: [[.claude/skills/process-call/schemas/market-read.md]]
 - Who the call hands us to work next: [[.claude/skills/process-call/schemas/referrals.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]
-- The month files the market read is appended to: [[06-learning/CLAUDE.md]]

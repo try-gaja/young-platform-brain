@@ -1,7 +1,7 @@
 ---
 name: fold
 description: "Compact a surface EXTRACTIVELY down to its cap: keep the real lines, shed the rest, never paraphrase and never write a summary sentence that was not already there, proven by a script. Runs on MEMORY.md over its caps, a long desk journal, a page that grew past reading weight. Shows the candidate first and writes on the ok, or in place when an unattended caller says so. Not for: auditing a surface for contradictions, stale claims or drift (brain-lint), writing a page from a source (ingest), persisting chat content that has no page yet (save), improving prose, since fold has no style opinion."
-when_to_use: "'compact this', 'shorten this file', 'fold the memory', 'this file is too long', 'shrink this without losing anything real', 'compatta', 'accorcia questo file', 'fai il fold della memoria', 'questo file e' troppo lungo', '/fold'. Called by session-end (fold over memory) and by sift when a staging surface passes its cap."
+when_to_use: "'compact this', 'shorten this file', 'fold the memory', 'this file is too long', 'shrink this without losing anything real', 'compatta', 'accorcia questo file', 'fai il fold della memoria', 'questo file e' troppo lungo', '/fold'. Called by session-end (fold over memory) when a surface passes its cap."
 goal: "Shrink a surface to its cap without introducing one sentence that was not in it."
 outcome: "the target surface rewritten in place, every surviving line verbatim; the shed rows appended to the archive the surface's door names (07-memory/archive/{section}-archive.md, 12-workspace/04-memory/archive/), elsewhere left to git. Default target: 07-memory/MEMORY.md. Or a STOP record in .claude/skills/fold/memory.md"
 inputs:

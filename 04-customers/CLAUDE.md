@@ -20,7 +20,7 @@ One folder per signed customer, named by the entity slug, flat. This is where th
 
 1. The deal closes: the signature is an `[outcome]` row in the entity `history.md` and the account status moves to Customer in the CRM. The entity page stays where it is, [[03-entities/CLAUDE.md]].
 2. `mkdir 04-customers/{slug}/` with the structure in [[04-customers/_TEMPLATE/README.md]].
-3. Charter written from the signed terms, `latest.md` opened, `history.md` starts at the signature.
+3. Charter written from the signed terms by [[.claude/skills/customer-handoff/SKILL.md]], `latest.md` opened, `history.md` starts at the signature.
 4. The entity page's State section links here.
 
 ## Who writes

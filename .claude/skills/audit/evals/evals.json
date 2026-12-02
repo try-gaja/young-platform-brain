@@ -1,6 +1,6 @@
 {
   "skill": "audit",
-  "version": 2,
+  "version": 3,
   "format": "case-folders",
   "runner": "claude plugin eval",
   "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
@@ -12,6 +12,8 @@
     "05-small-corpus-three-writes",
     "06-analysis-exists-duplicate",
     "07-not-for-win-loss",
-    "08-not-for-crm-write"
+    "08-not-for-crm-write",
+    "09-data-model-pages",
+    "10-sends-best-emails"
   ]
 }

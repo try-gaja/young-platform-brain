@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: 01-last-week-buckets
-context:
-  scaffold_script: scaffold.sh

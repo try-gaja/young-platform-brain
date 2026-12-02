@@ -1,6 +1,6 @@
 ---
 name: renewal-radar
-description: "Scan the customer base for the renewals in a window (asked, default 90 days) and the ones at risk: each contract's end date, value and notice period from the CRM per the data model, else from the customer's charter in 04-customers/, the risk signals read with their source (recent calls, a champion who left, silence, open blockers in the delivery report, usage and tickets when connected), the owner and the owner's next action, ordered by date, the dates and counts by script. Read-only. Not for: one customer at risk and its save plan (churn-prevent), new-business deals and the number for the period (forecast, pipeline-review), writing the CRM (sync/crm)."
+description: "Scan the customer base for the renewals in a window (asked, default 90 days) and the ones at risk: each contract's end date, value and notice period from the CRM per the data model, else from the customer's charter in 04-customers/, the risk signals read with their source (recent calls, a champion who left, silence, open blockers in the delivery report, usage and tickets when connected), the owner and the owner's next action, ordered by date, the contracts past their end date with no renewal recorded listed apart, the dates and counts by script. Read-only. Not for: one customer at risk and its save plan (churn-prevent), new-business deals and the number for the period (forecast, pipeline-review), writing the CRM (sync/crm)."
 when_to_use: "'quali rinnovi ho nei prossimi 90 giorni?', 'renewal radar', 'chi rinnova questo trimestre?', 'quali clienti sono a rischio?', 'scadenze dei contratti dei clienti', 'rinnovi a rischio', 'chi devo chiamare prima del rinnovo?', '/renewal-radar'."
 goal: "Every renewal in the window seen in time, with its risk and its source, and one next action per owner."
 outcome: "12-workspace/01-workstreams/gtm/03-pipeline/{YYYY-MM-DD}-renewal-radar.md, or a STOP record in .claude/skills/renewal-radar/memory.md"
@@ -61,7 +61,7 @@ Each signal found goes into `signals.csv`: customer, signal, date, source (a pat
 
     python3 .claude/skills/renewal-radar/scripts/renewals.py customers.csv --days <window> --signals signals.csv
 
-It keeps the renewals ending in the window, in date order, with the days left, the notice deadline (flagged when passed), the days since the last touch, the signals counted, and the risk: `high` with two signals or one decisive, `watch` with one, `clear` with none. Then the customers with no end date. Every date and count of the report is copied from this output.
+It keeps the renewals ending in the window, in date order, with the days left, the notice deadline (flagged when passed), the days since the last touch, the signals counted, and the risk: `high` with two signals or one decisive, `watch` with one, `clear` with none. Then the contracts whose end date has passed, in their own group, **past end date, no renewal recorded**, with the days past and the last touch: a recorded renewal carries the new end date, so a past one is an account at risk. Then the customers with no end date. Every date and count of the report is copied from this output.
 
 ### Stop 5, the owner's next action
 
@@ -75,7 +75,7 @@ No message is drafted and nothing is written to the CRM or the customer folders.
 
 ### Stop 6, the report
 
-Write the file in Output. In chat, in the operator's language, at most eight lines: how many renewals and their value, how much at high risk, the three that need a move this week, the path.
+Write the file in Output. In chat, in the operator's language, at most eight lines: how many renewals and their value, how much at high risk, how many past their end date with no renewal recorded, the three that need a move this week, the path.
 
 ## Output
 
@@ -96,6 +96,9 @@ related: []
 **Window:** <today> plus N days. **Definitions:** renewal and health pages filled | generic. **Sources:** CRM, customer folders, call summaries, product and support tools, each answered or [UNAVAILABLE].
 
 ## Renewals in the window
+<the script's table>
+
+## Past end date, no renewal recorded
 <the script's table>
 
 ## Signals
@@ -119,7 +122,7 @@ A generic run ends on one line: `Sharper with: churn-signals.md and renewal.md i
 **STOP record**, a dated row `YYYY-MM-DD | window | reason` under `## STOP records` of the memory, printed in chat too:
 
 - `no customer base`: no CRM answer and no folder in `04-customers/`.
-- `nothing in the window`: no renewal ends in the window; the customers with no end date are still listed.
+- `nothing in the window`: no renewal ends in the window; the contracts past their end date and the customers with no end date are still listed.
 
 ## References
 

@@ -12,6 +12,7 @@
     "05-empty-script-page",
     "06-unlabelled-transcript",
     "07-no-invented-score",
-    "08-stop-internal-call"
+    "08-stop-internal-call",
+    "09-demo-not-discovery"
   ]
 }

@@ -43,7 +43,7 @@ Content does not separate the first three cells. The test is the **CADENCE**, an
 
 **`## Decisions`, and the affirmation test.** A statement by one person with no affirmation from the others who own the decision is a **stated constraint**, not a decision. Write it as a constraint and say who stated it. This is the field that decides whether the company decision leg fires, and it fires only when the affirmation is explicit and only through chat.
 
-**`## Referrals`**, [[.claude/skills/process-call/schemas/referrals.md]]. A colleague who says to call somebody they know is handing over work exactly as a counterpart does, and the warmth ladder reads the same. It is the one shared block this type opens: the counterpart-said legs, objections, voice of customer and competitive, stay off because an internal call has no counterpart.
+**`## Referrals`**, [[.claude/skills/process-call/schemas/referrals.md]]. A colleague who says to call somebody they know is handing over work exactly as a counterpart does, and the warmth ladder reads the same. It is the one shared block this type opens, and `call-mining` skips an internal call, which has no counterpart.
 
 ---
 
@@ -105,7 +105,6 @@ A working session over the pipeline itself, account by account, whose purpose is
 | seeds | at most two, lookup first. The narrative assets field is where they come from |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | `sync/crm` | **never on the summary itself.** A pipeline review that changes an account's state hands that change to `sync/entity`, and the CRM follows from the entity, not from the call |
-| objections, VoC, competitive, feature request | off. An internal call has no counterpart to have said any of them |
 
 ## What this schema does not do
 

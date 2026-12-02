@@ -12,7 +12,7 @@ marker: CANONICAL
 
 Who a buyer named out loud as the other way to solve the problem, and the axis they compared on: price, control, speed or trust. The format, the lifecycle and the wiki page each kind is counted against are in [[06-learning/CLAUDE.md]].
 
-**`process-call` writes competition encountered**, one month file, append-only, whoever was in the room, [[.claude/skills/process-call/SKILL.md]].
+**`call-mining` writes competition encountered**, one month file, append-only, from the week's calls, [[.claude/skills/call-mining/SKILL.md]].
 
 | Kind | Folder | What it holds |
 |---|---|---|

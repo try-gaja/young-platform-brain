@@ -1,6 +1,6 @@
 ---
 name: process-call
-description: "Process a call transcript end to end. Resolve the type and the subcase, open the ONE cell that governs that pair, reload the prior thread, extract what that cell declares, write the dated summary to 09-sources/call-summaries/, and walk only the output legs the cell turns on: the entity through sync/entity, the CRM through sync/crm, the company learning files of 06-learning, the gated proposals. One call per run. Not for: material that is not a call (ingest), questions about what the brain already knows (query), content already drafted in this chat (save), a pre-call brief (research, variant meeting-prep), the emails after the call (recap), a win-loss read on a closed deal (win-loss), a back catalogue of recordings (call-mining)."
+description: "Process a call transcript end to end. Resolve the type and the subcase, open the ONE cell that governs that pair, reload the prior thread, extract what that cell declares, write the dated summary to 09-sources/call-summaries/, and walk only the output legs the cell turns on: the entity through sync/entity, the CRM through sync/crm, the content seeds, the gated proposals. One call per run, and it writes no learning: the objections, the buyer's words, the alternatives and the feature requests of the week's calls are mined once a week by call-mining. Not for: material that is not a call (ingest), questions about what the brain already knows (query), content already drafted in this chat (save), a pre-call brief (research, variant meeting-prep), the emails after the call (recap), a win-loss read on a closed deal (win-loss), a back catalogue of recordings (call-mining)."
 when_to_use: "'processa questa call', 'process this call', 'ho fatto una call con X', 'logga la call con X', 'processa questa call di discovery / con il cliente / interna / con un investitore / con un advisor / di networking / di hiring / con un fornitore / di ricerca', 'aggiorna l'account dopo il meeting', 'riassumi questo meeting', '/process-call'. Fires after any conversation that left a transcript or notes: a transcript pasted, a Notetaker id or link, or raw meeting notes."
 goal: "Turn one conversation into a summary somebody can act on, plus the writes its cell declares."
 outcome: "09-sources/call-summaries/{YYYY-MM}/YYYY-MM-DD-{type}-{slug}.md, plus the propagation bundle of stop 6. Or a STOP record in chat and in .claude/skills/process-call/memory.md"
@@ -90,16 +90,14 @@ Every leg below is a call to a doer or a declared append, and this skill carries
 | Company decision | `07-memory/decisions/` | [[.claude/skills/update/SKILL.md]] | decisive only, surfaced in chat for approval before the write |
 | Company memory | [[07-memory/MEMORY.md]] | [[.claude/skills/update/SKILL.md]] | an open strategic question the room could not answer. Same gate |
 | Knowledge proposal | `08-inbox/knowledge/` | this skill | decisive only, same gate. Most calls yield zero |
-| Objections | `06-learning/voice-of-the-market/objections/{YYYY-MM}-objections.md` | this skill | append-only, one file a month whoever was in the room |
-| Voice of customer | `06-learning/voice-of-the-market/voice-of-customer/{YYYY-MM}-voice-of-customer.md` | this skill | append-only |
-| Competitive alternative | `06-learning/competition/competition-encountered/{YYYY-MM}-competition-encountered.md` | this skill | append-only, when `## Market read` opened |
-| Feature request | `06-learning/product/feature-requests/{YYYY-MM}-feature-requests.md` | this skill | append-only, `client` only |
 | Referral | `03-entities/`, org and person | [[.claude/skills/sync/SKILL.md]] | only at `introduction-offered` or `name-usable`, plus an `[outcome]` row on the referrer. `mentioned` stays in the summary |
 | Content seed | `12-workspace/05-inbox/{YYYY-MM}-seeds.md` | [[.claude/skills/update/SKILL.md]] | **at most two.** This skill hands the material over |
 | Event line, catalog | [[log.md]], [[index.md]] | this skill | same bundle as the summary |
 | Slack update | the team channel `slack` resolves | [[.claude/skills/slack/SKILL.md]], shape THE CALL | every call, after the operator's ok on the text. What moved, what is owed and by whom, the one quote worth keeping. Never the summary itself |
 
-**`{YYYY-MM}` on every learning and seed file is the month of the CALL, never the month you are processing it in.** Each learning row names the organisation and the role that said it, per [[06-learning/CLAUDE.md]], because a row that names no subject can never be counted.
+**`{YYYY-MM}` on a seed file is the month of the CALL, never the month you are processing it in.**
+
+**The learnings of a call are not a leg.** The objections, the buyer's words, the buying triggers, the alternatives named and the feature requests stay in the summary's fields, and [[.claude/skills/call-mining/SKILL.md]] reads the week's calls once a week and writes them to `06-learning/`, so each kind has one writer.
 
 **The operator todo list is NOT a leg.** An action owed by us stays in `## Actions`, and the next lookback picks it up as an open loop.
 
@@ -179,6 +177,6 @@ Every leg not walked gets one line `leg . reason` in `## Provenance` and in the 
 - The entity and CRM legs, one doer for every write into either store: [[.claude/skills/sync/SKILL.md]]
 - The memory and seed legs: [[.claude/skills/update/SKILL.md]]
 - The Slack leg: [[.claude/skills/slack/SKILL.md]]
-- The company learning files the field lessons are appended to: [[06-learning/CLAUDE.md]]
+- The weekly run that writes the learnings of the calls: [[.claude/skills/call-mining/SKILL.md]]
 - Evidence contract and naming of summaries: [[09-sources/CLAUDE.md]]
 - Typed proposal row and lifecycle: [[08-inbox/CLAUDE.md]]

@@ -1,6 +1,6 @@
 ---
 name: reply-handler
-description: "Classify the replies to a campaign and draft the answer to each: read them from the Mail tool or a pasted export, put every reply in one class (interested, objection, not now, referral, wrong person, out of office, unsubscribe), draft the answer its class calls for from the objection library, the objection answers and the outreach guidelines, show every draft in chat and send nothing; after the operator's ok, append each to the account's outreach log and hand the contact's status to sync (variant crm). An unsubscribe is honoured and never answered with a pitch. Not for: answering someone who wrote first with no campaign behind it (outreach, variant inbound-response); the next cold touch on a quiet thread (outreach); a call transcript (process-call); designing the campaign (campaign-strategist)."
+description: "Classify the replies to a campaign and draft the answer to each: read them from the Mail tool or a pasted export, the quoted thread set apart by script, put every reply in one class (interested, question, objection, not interested, not now, referral, wrong person, data source, out of office, unsubscribe), draft the answer its class calls for on the outreach it answers, from the objection library, the objection answers and the outreach guidelines, show every draft in chat and send nothing; after the operator's ok, append each to the account's outreach log and hand the contact's status to sync (variant crm). An unsubscribe is honoured and never answered with a pitch; a data-source question is answered from what the brain records, never invented. Not for: answering someone who wrote first with no campaign behind it (outreach, variant inbound-response); the next cold touch on a quiet thread (outreach); a call transcript (process-call); designing the campaign (campaign-strategist)."
 when_to_use: "'gestisci le risposte della campagna', 'classifica le risposte', 'chi ha risposto alla campagna logistics?', 'prepara le risposte alle reply', 'smista le risposte di questa settimana', 'ho incollato le risposte, preparami le bozze', 'rispondi alle obiezioni arrivate', 'reply handler', '/reply-handler'. Fires on the replies to a campaign, read from the Mail tool or pasted as an export."
 goal: "Every reply to a campaign in one class, with the answer its class calls for drafted and the contact's state handed on, nothing sent."
 outcome: "12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-replies.md beside its evidence {YYYY-MM-DD}-replies.csv; after the operator's ok, one entry per reply appended to 12-workspace/01-workstreams/gtm/02-prospecting/accounts/{slug}/outreach-log.md and the contact status handed to sync (variant crm); or a STOP record in .claude/skills/reply-handler/memory.md"
@@ -43,6 +43,7 @@ The replies to a campaign in, one class and one drafted answer per reply out. No
 python3 .claude/skills/reply-handler/scripts/triage.py triage 12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-replies.csv --seen 12-workspace/01-workstreams/gtm/02-prospecting/*-replies.md
 ```
 
+- It first sets the quoted thread apart: `body` keeps their words, `quoted` the thread below them, so our own message, its opt-out footer included, is never classified as theirs.
 - It marks what a pattern settles: `unsubscribe` (an opt-out wins over every other reading of the same reply), `out of office` with its return date, `not a reply` (a bounce, a system notice), `handled` (its id is in an earlier replies file).
 - Every reply already handled: `STOP: already handled`, with the file that holds them.
 
@@ -59,9 +60,11 @@ Open one page at a time:
 
 Compact them into a brief of at most 12 lines. A page still a skeleton is skipped and logged, its part of the draft takes the generic default below, and the file closes on one line naming it.
 
+Then, per reply, **the outreach it answers**: the entry of `12-workspace/01-workstreams/gtm/02-prospecting/accounts/{slug}/outreach-log.md` they replied to, its angle, its ask and the message as sent; no entry, the campaign file in `campaigns/` and the message that got the reply, from the Mail thread or the `quoted` column. Neither found: the reply is marked `outreach not found` and its draft answers their words alone.
+
 ### Stop 3, classify the rest
 
-Each reply the script left empty gets one class, written in the `class` column, read in this order: `referral` names someone else to talk to; `wrong person` says it is not theirs and names no one; `objection` pushes back on the problem, the price, the timing of a tool, an incumbent; `not now` agrees and defers, with or without a date; `interested` asks for the next step. An objection takes its row of the library, matched on meaning, or `new` when no row says it.
+Each reply the script left empty gets one class, written in the `class` column, read in this order: `data source` asks where we got their name, their address or their data; `referral` names someone else to talk to; `wrong person` says it is not theirs and names no one; `objection` pushes back on the problem, the price, the timing of a tool, an incumbent; `not now` agrees and defers, with or without a date; `not interested` is a plain no, with no reason to answer; `interested` asks for the next step; `question` asks about the offer, the price or how it works, and asks for no next step. An objection takes its row of the library, matched on meaning, or `new` when no row says it.
 
 ```bash
 python3 .claude/skills/reply-handler/scripts/triage.py count 12-workspace/01-workstreams/gtm/02-prospecting/{YYYY-MM-DD}-replies.csv
@@ -72,13 +75,17 @@ python3 .claude/skills/reply-handler/scripts/triage.py count 12-workspace/01-wor
 | Class | The draft | The state handed on |
 |---|---|---|
 | interested | the next step they asked for, a time or the asset, and nothing new to sell | the Status value for a live conversation |
+| question | the answer, direct, from the page that holds it, [[02-wiki/01-product-marketing/01-context/01-messaging/faq.md]], [[02-wiki/03-sales-enablement/01-context/04-commercial/pricing.md]] or [[02-wiki/03-sales-enablement/01-context/05-collaterals/proof-points.md]], then one ask. No page answers it: no answer invented, the reply flagged to the operator | the Status value for a live conversation |
 | objection | its block of objection answers adapted to writing: agree with what is true, the question that tells which, the one piece they did not have. A `new` objection: the honest answer of the page, and no invented proof | unchanged |
 | not now | thanks, and the date to come back: theirs when they gave one, otherwise one question asking for it | the Status value for a paused contact, and the date to `update` variant `todo` |
+| not interested | thanks, and the exit: no question, no rebuttal, no offer | the Status value for a contact who declined, never the one for do not contact |
 | referral | thanks, and the ask for the introduction or for permission to name them | unchanged; the named person to `enrich-persona` |
 | wrong person | thanks, and one question: who owns it | the Status value for not a fit |
+| data source | where their data came from, as the brain records it: the `## Provenance` of their section in the account's `enrichment.md`, the list in `lists/` that sourced the account; and the offer to take them off the list. Nothing recorded: no draft, the reply flagged to the operator as `source not recorded` | unchanged |
 | out of office | no answer; the next touch waits for the return date | unchanged |
-| unsubscribe | no answer, or one line confirming the removal: no pitch, no link, no question, no offer | the Status value for do not contact |
+| unsubscribe | no answer, or one line confirming the removal: no pitch, no link, no question, no offer; when they also ask where we got their data, the source as the data source row states it | the Status value for do not contact |
 
+- Every draft continues the outreach it answers, read at stop 2: it keeps that message's angle and never asks again a question that message already asked.
 - Generic defaults on a skeleton page: the objection draft acknowledges, asks the question that isolates it, and offers to send what would answer it; the guidelines' absence leaves the drafts short and plain.
 - Read every draft against the saturated patterns and the ego protection of the guidelines before it is shown.
 
@@ -117,7 +124,8 @@ Per approved reply:
     ## Counts                  the table the script printed
     ## Replies
     ### {n}. {name}, {company}, {class}
-    Received YYYY-MM-DD, id: {id}. Their words, quoted short. The draft, or why none.
+    Received YYYY-MM-DD, id: {id}. The outreach it answers, or `outreach not found`.
+    Their words, quoted short. The draft, or why none.
     State: the value handed on, `drafted` until the ok.
     ## Not a reply
     ## Sharpen with             one line per skeleton page, its wiki-link
@@ -137,6 +145,7 @@ Per approved reply:
 - The types and the steps: [[02-wiki/03-sales-enablement/01-context/01-sales-process/objection-handling.md]]
 - The rules every reply is written against: [[02-wiki/02-demand-generation/01-context/03-outbound/outreach-guidelines.md]]
 - The Status values: [[02-wiki/04-revenue-operations/01-context/01-data-model/contact-record.md]]
+- The answers to a question: [[02-wiki/01-product-marketing/01-context/01-messaging/faq.md]], [[02-wiki/03-sales-enablement/01-context/04-commercial/pricing.md]], [[02-wiki/03-sales-enablement/01-context/05-collaterals/proof-points.md]]
 - The first pass and the counts: `.claude/skills/reply-handler/scripts/triage.py`
 - The log it appends to, and approval against send: [[.claude/skills/outreach/SKILL.md]]
 - The two stores it hands to: [[.claude/skills/sync/SKILL.md]]

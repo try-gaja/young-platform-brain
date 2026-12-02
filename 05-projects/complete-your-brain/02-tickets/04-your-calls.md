@@ -19,17 +19,18 @@ This ticket reads the calls the team recorded and writes what buyers said in the
 
 - **Connected**: call the tool that lists recent meetings, show the latest title and how far back the recordings go.
 - **Used, not connected**: connect it as the tools part of [[QUICKSTART.md]] says, then come back here.
+- **None, but the transcripts can be exported**: the operator exports them as files, one per call, into `09-sources/raw/`, and K2 reads them there.
 - **None**: the pages of this ticket become questions in [[05-projects/complete-your-brain/02-tickets/06-your-answers.md]], asked to the sellers who were in the calls, and the ticket closes as skipped with its reason.
 
 Ask how far back to read, proposing the range the notetaker holds.
 
 ### K2. The mining
 
-**Write.** [[.claude/skills/call-mining/SKILL.md]] selects the calls, says what it kept and what it dropped before pulling anything, asks the corpus its nine questions in order and lands the answers in `06-learning/`, one dated file per kind. Every line names the organisation and the role that said it. What each page needs from the answers, and what travels with each finding, is [[.claude/skills/call-mining/prompts/what-to-hand-over.md]]. Then `distil/learning` counts what recurred across the whole corpus.
+**Write.** [[.claude/skills/call-mining/SKILL.md]], on the back catalogue, selects the calls, says what it kept and what it dropped before pulling anything, asks each call the questions its type answers and lands the answers in `06-learning/`, one dated file per kind, plus the evidence file for the pages of K3. Every line names the organisation and the role that said it. What each page needs from the answers, and what travels with each finding, is [[.claude/skills/call-mining/prompts/what-to-hand-over.md]]. Then `distil/learning` counts what recurred across the whole corpus and writes the wiki pages of the kinds, from what two organisations or more said: voice of customer, buying triggers, the objection library, the alternatives. From here on `call-mining` runs once a week on the new calls, the row the desk `RHYTHM.md` carries.
 
 ### K3. The pages
 
-**Write.** `brain-fill`, with [[.claude/skills/brain-fill/prompts/strategist.md]] open, writes from the counts and never from one call: voice of customer, selling propositions, buying triggers, the objection library and its answers, the questions of the discovery call. With [[.claude/skills/brain-fill/prompts/outreach-specialist.md]], it adds to the email and DM frameworks the patterns the calls show in two companies or more. A trigger from the calls is added to the signal taxonomy written in ticket 1.
+**Write.** `brain-fill`, with [[.claude/skills/brain-fill/prompts/strategist.md]] open, writes from the evidence file of K2, `05-projects/complete-your-brain/01-research/{YYYY-MM-DD}-{company-slug}-calls.md`, and never from one call: selling propositions, the answers to the objections, the questions of the discovery call. With [[.claude/skills/brain-fill/prompts/outreach-specialist.md]], it adds to the email and DM frameworks the patterns the calls show in two companies or more. A trigger from the calls is added to the signal taxonomy written in ticket 1.
 
 **Ask.** One AskUserQuestion per group, the pages in the preview: "Is this what you hear in your calls, or is there something you hear often that is not here?" Something the operator hears often and the calls do not carry is written as their claim, sourced to them.
 

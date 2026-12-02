@@ -9,33 +9,45 @@ from scope import cli
 
 LEVELS = ["C-level", "VP", "Director or Head", "Manager or Lead", "Individual contributor"]
 NOT_PRESIDENT = r"(?<!vice )(?<!vice-)\bpresidente?\b"
+# Italian owners and boards: an amministratore runs the company unless he runs its systems, a socio owns part of it
+# unless the word is the socio-sanitario of a care worker.
+AMMINISTRATORE = r"\bamministrat(ore|rice)\b(?! di sistema)(?! di sistemi)(?! di rete)"
+SOCIO = r"\bsoci[oa]\b(?!-sanitari)(?! sanitari)"
 
 SENIORITY_RULES = [
     ("C-level", r"\bchief\b|\bceo\b|\bcoo\b|\bcfo\b|\bcmo\b|\bcto\b|\bcdo\b|\bdg\b|" + NOT_PRESIDENT + r"|direct(eur|rice) general"
-                r"|\bgeneral manager\b|\bmanaging director\b|\bfounder\b|fondat|^partners?$|\b(managing|senior|equity) partner\b|& partner\b"),
-    ("VP", r"\bvice[ -]presidente?\b|\bvp\b|\bsvp\b|\bevp\b"),
-    ("Director or Head", r"\bdirector\b|\bdirect(eur|rice)\b|\bhead\b|\bdrh\b|\bdir\b|\bdsi\b"),
-    ("Manager or Lead", r"\bmanager\b|\bresponsable\b|\blead\b|\bchef\b"),
-    ("Individual contributor", r"specialist|\banalysts?\b|\banalyste\b|coordinat|\bofficer\b|ingenieur|engineer|\bexpert\b|scientist"
-                               r"|consultant|assistant|\btecnico\b|technicien|\bassociate\b|\bchargee? de\b|stagiaire|\bintern\b"
-                               r"|developer|developpeur|\baccount executive\b|\bhrbp\b|controller"),
+                r"|dirett(ore|rice) general|\bgeneral manager\b|\bmanaging director\b|\bfounder\b|fondat|^partners?$"
+                r"|\b(managing|senior|equity) partner\b|& partner\b|\btitolar[ei]\b|" + SOCIO + "|" + AMMINISTRATORE),
+    ("VP", r"\bvice[ -]?presidente?\b|\bvp\b|\bsvp\b|\bevp\b"),
+    ("Director or Head", r"\bdirector\b|\bdirect(eur|rice)\b|\bdirett(ore|rice)\b|\bhead\b|\bdrh\b|\bdir\b|\bdsi\b"),
+    ("Manager or Lead", r"\bmanager\b|\bresponsable\b|\bresponsabil[ei]\b|\bresp\b|\blead\b|\bchef\b|\bcapo"),
+    ("Individual contributor", r"specialist|\banalysts?\b|\banalyste\b|\banalist[ai]\b|coordinat|\bofficer\b|ingenieur|engineer"
+                               r"|\bingegner[ei]\b|\bexpert\b|scientist|consultant|\bconsulent[ei]\b|assistant|\bassistent[ei]\b"
+                               r"|\btecnico\b|technicien|\bassociate\b|\bchargee? de\b|stagiaire|\bstagist[ai]\b|\bintern\b"
+                               r"|developer|developpeur|\bsviluppator[ei]\b|\baccount executive\b|\bkey account\b|\bhrbp\b|controller"
+                               r"|\bimpiegat[aeio]\b|\baddett[aeio]\b|(?<!ufficio )(?<!direzione )(?<!area )\bcommercial[ei]\b"
+                               r"|\bvendit(or|ric)[ei]\b|\bagent[ei]\b"),
 ]
 HS_SENIORITY = {"executive": "C-level", "owner": "C-level", "partner": "C-level", "vp": "VP", "director": "Director or Head",
                 "manager": "Manager or Lead", "senior": "Individual contributor", "employee": "Individual contributor",
                 "entry": "Individual contributor"}
 
 FUNCTION_RULES = [
-    ("HR and Talent", r"\bhr\b|\brh\b|\bdrh\b|\bhrbp\b|\bpeople\b|\btalents?\b|\blearning\b|l&d|\bformation\b|recrut|recruit|\bcampus\b"
-                      r"|\becoles?\b|universit|\bacademic\b|\bemployer\b|employeur|\btraining\b|\beducation\b|ressources humaines"
-                      r"|human resources"),
-    ("Data, AI and Digital", r"\bdata\b|\bai\b|\bia\b|\bnumerique\b|\banalytics?\b|\bdonnees\b|a&i|artificial intelligence"
-                             r"|\bit\b|\bis\b|\btechnology\b|\bcdo\b|\bcto\b|\bdsi\b"),
-    ("Finance", r"\bcfo\b|\bfinance\b|\bfinanci(er|ere|al)\b|\bbudget\b"),
-    ("Marketing and Sales", r"\bmarketing\b|\bcmo\b|\bsales\b|business development|\baccount\b|\bcommunication\b|e-?commerce"
-                            r"|\balliance\b|partner development|\bchannel\b|\bd2c\b"),
-    ("Data, AI and Digital", r"\bdigital\b"),
-    ("General management", r"\bceo\b|\bcoo\b|\bdg\b|chief executive|direct(eur|rice) general|\bgeneral manager\b|\bmanaging director\b|"
-                           + NOT_PRESIDENT + r"|founder|fondat|\bpartner\b|chief operating|\bops\b|operations"),
+    ("HR and Talent", r"\bhr\b|\brh\b|\bdrh\b|\bhrbp\b|\bpeople\b|\btalents?\b|\blearning\b|l&d|\bformation\b|\bformazione\b|recrut"
+                      r"|recruit|\bcampus\b|\becoles?\b|universit|\bacademic\b|\bemployer\b|employeur|\btraining\b|\beducation\b"
+                      r"|ressources humaines|risorse umane|\b(del|ufficio) personale\b|human resources"),
+    ("Data, AI and Digital", r"\bdata\b|\bdati\b|\bai\b|\bia\b|\bnumerique\b|\banalytics?\b|\bdonnees\b|a&i|artificial intelligence"
+                             r"|intelligenza artificiale|\bit\b|\bis\b|\btechnology\b|\binformatic[aio]\b|sistemi informativi"
+                             r"|\bcdo\b|\bcto\b|\bdsi\b"),
+    ("Finance", r"\bcfo\b|\bfinance\b|\bfinanci(er|ere|al)\b|\bfinanza\b|\bfinanziari[oa]\b|\bbudget\b|\bamministrativ[oa]\b"
+                r"|(?<!consiglio di )(?<!consigliere di )\bamministrazione\b"),
+    ("Marketing and Sales", r"\bmarketing\b|\bcmo\b|\bsales\b|business development|\baccount\b|\bcommunication\b|\bcomunicazione\b"
+                            r"|e-?commerce|\balliance\b|partner development|\bchannel\b|\bd2c\b|\bcommercial[ei]?\b|\bvendit"
+                            r"|\bagent[ei]\b|\bcapo ?area\b|\barea manager\b"),
+    ("Data, AI and Digital", r"\bdigital[ei]?\b"),
+    ("General management", r"\bceo\b|\bcoo\b|\bdg\b|chief executive|direct(eur|rice) general|dirett(ore|rice) general"
+                           r"|\bgeneral manager\b|\bmanaging director\b|" + NOT_PRESIDENT + r"|founder|fondat|\bpartner\b|chief operating"
+                           r"|\bops\b|operations|\btitolar[ei]\b|" + SOCIO + "|" + AMMINISTRATORE),
 ]
 # The rules above, rendered as words for the source page, so a reader of the report can apply them by hand. The renderer
 # reads the patterns themselves: a rule written with a construct it does not know raises, and the list is never retyped.
@@ -89,6 +101,10 @@ def terms(pattern: str) -> list:
         if behind:
             notes.append("not after " + " or ".join(dict.fromkeys(b.strip(" -") for b in behind)))
             alt = re.sub(r"\(\?<![^)]*\)", "", alt)
+        ahead = re.findall(r"\(\?!([^)]*)\)", alt)
+        if ahead:
+            notes.append("not before " + " or ".join(dict.fromkeys(a.strip(" -") for a in ahead)))
+            alt = re.sub(r"\(\?![^)]*\)", "", alt)
         whole = alt.startswith("^") and alt.endswith("$")
         if whole:
             notes.append("the whole title")
@@ -118,8 +134,11 @@ def rule_lines() -> list:
     return lines
 
 
+APOSTROPHES = {0x2018: "'", 0x2019: "'", 0x02BC: "'"}   # a typed apostrophe has no ASCII form and would glue dell'ufficio
+
+
 def norm(text) -> str:
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFKD", str(text or "").translate(APOSTROPHES)).encode("ascii", "ignore").decode().lower()
     return re.sub(r"\s+", " ", s).strip()
 
 

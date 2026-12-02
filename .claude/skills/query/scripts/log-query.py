@@ -10,9 +10,8 @@ Why this sensor exists and the file sensor cannot replace it: `telemetry.sh` log
 OPENED, and a search that finds nothing opens nothing. The one thing worth knowing, what
 the brain does NOT hold, is the exact thing every other sensor is blind to.
 
-Writes `.claude/telemetry/queries.jsonl`, git-ignored like all local exhaust. It is the producer
-behind capture trigger 5 in `sift` and behind section 3 of the weekly rollup, both of which
-were written naming this file before it existed.
+Writes `.claude/telemetry/queries.jsonl`, git-ignored like all local exhaust. It is read by
+`scrutinize` at its stop 1, which turns a topic the brain failed twice in a week into a todo.
 
 Deterministic on purpose: the topic slug is normalised here and the `answered` vocabulary is
 validated here, because seven prompt rules that a regex enforces are seven ways to drift.
@@ -27,7 +26,7 @@ MODES = ("answer", "pre-flight")
 
 
 def slug(text):
-    """A stable topic key. sift counts recurrence on this field, so two spellings of the
+    """A stable topic key. scrutinize counts recurrence on this field, so two spellings of the
     same question have to collapse to one string or the count never reaches its threshold."""
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s[:60]

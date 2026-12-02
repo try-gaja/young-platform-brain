@@ -2,7 +2,7 @@
 status: canonical
 scope: company
 description: "Door of people: which cluster a person goes in"
-last-reviewed: 2026-11-22
+last-reviewed: 2026-12-02
 tags: [entity, navigation]
 related: []
 marker: CANONICAL
@@ -37,7 +37,7 @@ A page is born for anyone who is one of these:
 
 A name that appears once in someone else's sentence, and is none of the three, stays in that sentence.
 
-**A page in `contacts/` has its record in the CRM, and its company has its page in `org/`.** Someone you will not put in the CRM is filed in another cluster, `network/` by default. A person whose current company passes [[01-foundations/02-audience/01-icp/icp.md]] and [[01-foundations/02-audience/01-icp/exclusion-rules.md]] enters the CRM with the fields of [[02-wiki/04-revenue-operations/01-context/01-data-model/contact-record.md]], and their company gets a page in `03-entities/org/`. Everyone else keeps the person page only.
+**A page in `contacts/` is born when the person's current company is one the team works**: the company has its page in `03-entities/org/`, and either the newest verdict [[.claude/skills/icp-qualifier/SKILL.md]] wrote on its `history.md` is `in`, read against [[01-foundations/02-audience/01-icp/icp.md]] and [[01-foundations/02-audience/01-icp/exclusion-rules.md]], or the person or the company already has a record in the CRM, its `crm:` anchor other than `/`. A CRM record is never required on its own: when the team runs a CRM, the person also enters it with the fields of [[02-wiki/04-revenue-operations/01-context/01-data-model/contact-record.md]] and `crm:` links the record, otherwise `crm:` is `/`. [[.claude/skills/sync/SKILL.md]], variant `entity`, writes the page. Someone whose company does not pass, and who earns a page on one of the grounds above, is filed in another cluster, `network/` by default.
 
 ## What a page holds
 
@@ -48,7 +48,7 @@ One file from [[03-entities/people/_TEMPLATE/{slug}.md]]: four sections, each an
 | Section | The question | What never goes in |
 |---|---|---|
 | § Summary | who they are: role, company, why they matter to you, two lines | how you found them, who follows them on your side, anything about the CRM |
-| § Anchors | which person this is | email, phone |
+| § Anchors | which person this is | a personal email, a private phone |
 | § State | `As of YYYY-MM-DD`, where you stand in one or two lines, `Waiting for:` two lines at most | owner, stage, any CRM field, an event, a sentence about the page itself |
 | § History | what happened or what you learned, one dated row each, the six kinds of [[03-entities/org/_TEMPLATE/history.md]] with its four questions before a `[fact]` | state, a deduction |
 
@@ -62,7 +62,7 @@ One file from [[03-entities/people/_TEMPLATE/{slug}.md]]: four sections, each an
 
 ## How to fill it
 
-- **Business identity only.** Name, role, company and public professional history are fine. Personal contact details, identification and tax numbers, health and financial data do not enter the repo, per [[.claude/rules/security-baseline.md]] section 3.
+- **Business identity only.** Name, role, company, public professional history, a work email on the company's domain and a company phone are fine: they are the base a contact page needs. A personal email or a private phone, identification and tax numbers, health and financial data do not enter the repo, per [[.claude/rules/security-baseline.md]] section 3, and [[.claude/skills/sync/scripts/privacy_check.py]] refuses a contact page holding a personal email or a private phone before it is written.
 - **A quote is worth more than a characterisation.** A worded comment or a sentence from a call is an event and carries its own weight; an impression of somebody is not a fact about them.
 - **An inferred remit is marked as inferred.** Writing that somebody probably owns a decision, without saying that it is a guess, is how a guess becomes a plan.
 

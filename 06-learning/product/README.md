@@ -16,6 +16,6 @@ What a client asked the product to do, and where they got stuck, heard on client
 |---|---|---|
 | Feature requests | `feature-requests/` | one `YYYY-MM-feature-requests.md` per month, append-only, each item dated and carrying the client name |
 
-- **Writer**: `process-call`, on client calls only. A prospect call writes nothing here.
+- **Writer**: `call-mining`, on client calls only, at its weekly run. A prospect call writes nothing here.
 - **Count**: a request becomes a candidate when a second client asks for it, the rule of every kind.
 - **Destination**: no wiki page holds this kind, so the monthly check of `distil` stops on it by name.

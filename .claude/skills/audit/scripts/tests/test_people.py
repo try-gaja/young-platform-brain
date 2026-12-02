@@ -157,6 +157,60 @@ class ReviewFixTest(unittest.TestCase):
         self.assertEqual(out["role_function_agreement"], {"contacts": 2, "agree": 2})
         self.assertIn("Starter Pack, role carried", summary(out))
 
+class ItalianTitleTest(unittest.TestCase):
+    """The titles a small Italian company's CRM holds read into the same levels and functions as the English and French ones."""
+
+    def test_italian_titles_read_level_and_function(self):
+        cases = {
+            "Titolare": ("C-level", "General management"),
+            "Socio fondatore": ("C-level", "General management"),
+            "Socia e titolare": ("C-level", "General management"),
+            "Amministratore delegato": ("C-level", "General management"),
+            "Amministratore Unico": ("C-level", "General management"),
+            "Presidente": ("C-level", "General management"),
+            "Direttore generale": ("C-level", "General management"),
+            "Vicepresidente": ("VP", "Other"),
+            "Direttore commerciale": ("Director or Head", "Marketing and Sales"),
+            "Direttore vendite": ("Director or Head", "Marketing and Sales"),
+            "Direttrice marketing": ("Director or Head", "Marketing and Sales"),
+            "Direttore amministrativo": ("Director or Head", "Finance"),
+            "Direttore finanziario": ("Director or Head", "Finance"),
+            "Responsabile commerciale": ("Manager or Lead", "Marketing and Sales"),
+            "Responsabile vendite": ("Manager or Lead", "Marketing and Sales"),
+            "Responsabile marketing": ("Manager or Lead", "Marketing and Sales"),
+            "Responsabile acquisti": ("Manager or Lead", "Other"),
+            "Responsabile IT": ("Manager or Lead", "Data, AI and Digital"),
+            "Resp. risorse umane": ("Manager or Lead", "HR and Talent"),
+            "Capo area": ("Manager or Lead", "Marketing and Sales"),
+            "Area manager": ("Manager or Lead", "Marketing and Sales"),
+            "Key account": ("Individual contributor", "Marketing and Sales"),
+            "Commerciale": ("Individual contributor", "Marketing and Sales"),
+            "Venditore": ("Individual contributor", "Marketing and Sales"),
+            "Agente di commercio": ("Individual contributor", "Marketing and Sales"),
+            "Impiegata amministrativa": ("Individual contributor", "Finance"),
+            "Addetto": ("Individual contributor", "Other"),
+        }
+        for title, want in cases.items():
+            self.assertEqual((seniority(title, None), function(title)), want, title)
+
+    def test_department_names_and_lookalikes_stay_unclassified(self):
+        """An office is a department, not a level; a system administrator and a care worker are no owner."""
+        self.assertEqual((seniority("Ufficio acquisti", None), function("Ufficio acquisti")), ("(unclassified)", "Other"))
+        self.assertEqual((seniority("Ufficio commerciale", None), function("Ufficio commerciale")), ("(unclassified)", "Marketing and Sales"))
+        self.assertEqual((seniority("Amministratore di sistema", None), function("Amministratore di sistema")), ("(unclassified)", "Other"))
+        self.assertEqual(seniority("Operatore socio-sanitario", None), "(unclassified)")
+        self.assertEqual(function("Presidente del consiglio di amministrazione"), "General management")
+
+    def test_case_accents_and_typed_apostrophes(self):
+        self.assertEqual(seniority("TITOLARE", None), "C-level")
+        self.assertEqual(seniority("Direttrice Generale", None), "C-level")
+        self.assertEqual(function("Responsabile dell’amministrazione"), "Finance")
+        self.assertEqual(function("Responsabile dell'amministrazione"), "Finance")
+
+    def test_a_deal_with_an_owner_carries_a_level(self):
+        self.assertEqual(deal_level([seniority("Titolare", None), seniority("Impiegato", None)]), "C-level")
+
+
 class RuleListTest(unittest.TestCase):
     """The words the source page lists are rendered by code from the rules, never retyped: each one, read back through the
     rules, lands on the line it is listed under."""

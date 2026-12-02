@@ -102,7 +102,7 @@ related: []
 
 Shape name `crm-audit-report`. **It hands over a result and asks for answers.** The client reads the report once and then answers the numbered questions, so the questions are the last thing before the offer of a call. Target: the client's Slack Connect channel, room register, double approval. Its two parts are posted in this order.
 
-**Part 1, the canvas.** The body is the audit report that `audit` stop 6 wrote at `05-projects/complete-your-brain/03-artifacts/{date}-crm-audit-report.md`, unchanged. It is a long report of six sections of bulleted findings, which is why it is a canvas and not message text. The canvas keeps `mirrors:` with the surface, the URL, the sync date and the hash of the body only.
+**Part 1, the canvas.** The body is the audit report that `audit`, variant `crm`, stop 6 wrote at `05-projects/complete-your-brain/03-artifacts/{date}-crm-audit-report.md`, unchanged. It is a long report of six sections of bulleted findings, which is why it is a canvas and not message text. The canvas keeps `mirrors:` with the surface, the URL, the sync date and the hash of the body only.
 
 **Part 2, the message.** Built from the verdict file `09-sources/research/{YYYY-MM-DD}-win-loss-cohort.md` written by `win-loss/cohort`. Every count is copied from that file and none is retyped from memory: N and M are the `Confirmed` and `Contradicted` figures of its count line.
 

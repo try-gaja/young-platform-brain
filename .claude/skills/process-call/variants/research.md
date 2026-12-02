@@ -68,14 +68,12 @@ The ratio of the good labels to the bad ones is the read on how the interview wa
 | Leg | Behaviour |
 |---|---|
 | summary, log and index | always |
-| voice of customer to `06-learning/voice-of-the-market/voice-of-customer/` | **the heavy leg of this type**, append-only. The words field is the whole product of an interview |
-| `## Market read` to `06-learning/competition/competition-encountered/` | append-only, always |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | `sync/entity` | the person and their company, notability gated. An interview subject who will never buy still passes if the segment recurs |
 | knowledge proposal | segmentation findings, and this is the one type where they are expected rather than rare. Still only decisive, still through chat |
 | seeds | at most two, lookup first |
 | `sync/crm` | **off.** No deal record, no pipeline, no stage |
-| objections, feature request, company decision | off |
+| company decision | off |
 
 ## What this schema does not do
 
@@ -90,5 +88,4 @@ The ratio of the good labels to the bad ones is the read on how the interview wa
 - Who the call hands us to work next: [[.claude/skills/process-call/schemas/referrals.md]]
 - The type it is bounded against: [[.claude/skills/process-call/variants/prospect.md]]
 - Where the segments it feeds are written: [[01-foundations/02-audience/README.md]]
-- The company learning files and what makes a lesson a candidate: [[06-learning/CLAUDE.md]]
 - What real runs taught about the triage labels: [[.claude/skills/process-call/memory.md]]

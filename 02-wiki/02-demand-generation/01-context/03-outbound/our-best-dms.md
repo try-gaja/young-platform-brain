@@ -11,11 +11,11 @@ related: []
 
 > **What this page is for.** The LinkedIn DMs that worked, kept as they were sent, one section per DM. From the first section on, this is the page a drafting skill reads first.
 >
-> **How to fill it.** From the company's own LinkedIn threads: the DMs that opened a conversation worth having, pasted as they were sent. The first two sequences are drafted from the calls, once analysed, and stay until a sent DM replaces them. A DM from another sender that would work for this offer enters rewritten for it, and Why it worked says so.
+> **How to fill it.** From the company's own LinkedIn threads: the DMs the team sent that opened a conversation worth having, read from `messages.csv` of its LinkedIn data archive by `audit`, variant `sends`, as they were sent. Only what the team sent enters: a sequence drafted from the calls goes to [[02-wiki/02-demand-generation/01-context/03-outbound/dm-frameworks.md]].
 >
 > **When the company departs from this guide.** A company that does no outbound on LinkedIn leaves this page empty and fills Our best emails.
 
-**Our best DMs are the LinkedIn DMs that worked, kept as they were sent, and DMs from other senders rewritten for our offer.**
+**Our best DMs are the LinkedIn DMs that worked, kept as they were sent.**
 
 **Our best DMs and [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-emails.md]] are interchangeable.** An example sits on the page of the channel it was written for, as a trace to start from: a DM here can be written as an email and an email there can be cut to a DM. Each example sits on one page only.
 

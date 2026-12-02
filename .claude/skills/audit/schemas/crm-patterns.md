@@ -2,14 +2,14 @@
 status: validated
 scope: company
 description: "What a CRM's numbers show that its fields do not say"
-last-reviewed: 2026-11-24
+last-reviewed: 2026-12-02
 tags: [skills]
 related: []
 ---
 
 # audit, the CRM patterns
 
-Patterns any CRM can show, read at stop 0 and applied at stops 1, 4, 5 and 7. Each one moves a number in a known direction.
+Patterns any CRM can show, read at stop 0 of [[.claude/skills/audit/variants/crm.md]] and applied at its stops 1, 4, 5 and 7. Each one moves a number in a known direction.
 
 - **Calendar sync logs every event as a meeting.** A CRM synced to the calendar records each event with a known contact, delivery sessions and internal calls included: meetings on deals are a minimum, meetings with client companies a maximum, and the gap between the two is the reliability.
 - **Batch clean-ups move losses into the clean-up year.** Many deals closed lost on one day are dated by the clean-up, never by the moment each deal died: the cycle leaves them out and the win rate of that close year is not reliable.

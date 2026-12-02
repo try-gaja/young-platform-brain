@@ -11,7 +11,7 @@ related: []
 
 > **What this page is for.** The person object of the CRM as the team runs it: each field, its slug, who writes it and the values it takes. A skill copies a slug from this page and never derives it from the label.
 >
-> **How to fill it.** The base is the company's own CRM. `data-model-extraction` reads its schema and writes every field the team uses into the tables below, under the names the CRM gives them. The sections are a frame: adapt them to how this CRM groups its fields. An interview with whoever runs the CRM gives what a schema never holds: what each value means, who writes the field and on which event. Then read the starting model at the bottom against the tables.
+> **How to fill it.** The base is the company's own CRM. `audit`, variant `data-model`, reads its schema and writes every field the team uses into the tables below, under the names the CRM gives them. The sections are a frame: adapt them to how this CRM groups its fields. An interview with whoever runs the CRM gives what a schema never holds: what each value means, who writes the field and on which event. Then read the starting model at the bottom against the tables.
 >
 > **When the company departs from this guide.** A CRM that groups its fields another way keeps its own grouping, one table per group.
 

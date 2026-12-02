@@ -85,13 +85,11 @@ First conversation.
 |---|---|
 | summary, sync/entity, log and index | always |
 | `sync/crm` | the **investor pipeline**, never the deal pipeline. The stage moves only when the next step was actually scheduled in this call |
-| `## Market read` to `06-learning/competition/competition-encountered/` | append-only, always. An investor read is the cheapest market intel we buy |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | company memory | an open strategic question a fund raised that we could not answer. Highly gated, through chat |
 | company decision | rare, and only on explicit affirmation |
 | knowledge proposal | only decisive |
 | seeds | at most two, lookup first |
-| objections, VoC, feature request | off. A fund is not a buyer of the product |
 
 ## What this schema does not do
 
@@ -105,5 +103,4 @@ First conversation.
 - Competitive alternative and market intel: [[.claude/skills/process-call/schemas/market-read.md]]
 - Who the call hands us to work next: [[.claude/skills/process-call/schemas/referrals.md]]
 - What one fund has already told us: `03-entities/org/{slug}/` and the partner's `03-entities/people/investors/{slug}.md`
-- The month files the market read is appended to: [[06-learning/CLAUDE.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]

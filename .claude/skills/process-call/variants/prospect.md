@@ -59,12 +59,11 @@ The first real meeting after the booking. Method: [[02-wiki/03-sales-enablement/
 |---|---|
 | summary, sync/entity, log and index | always |
 | `sync/crm` | `discovery` to `demo` **only if the demo was booked in this call**. A good conversation is not a stage move |
-| objections, voice of customer, competitive | appended to the month files of `06-learning/`, once whoever was in the room |
 | knowledge proposal | only when decisive, and it goes to chat before the inbox |
 | seeds | at most two, lookup first |
 | referrals | the entity and the `[signal]` row on the referrer only at `introduction-offered` or `name-usable`, per the block's own rule |
 
-Off by construction: company decision, company memory, feature request. One firing anyway is a line in `## Provenance` saying why.
+Off by construction: company decision, company memory. One firing anyway is a line in `## Provenance` saying why.
 
 ### Cell STOPs
 
@@ -88,12 +87,12 @@ The product in front of them. Method: [[02-wiki/03-sales-enablement/01-context/0
 | **What convinced** | name the part of the value that landed | name it, never average it. "They liked it" is not a reading |
 | **What did not** | where they went flat, where they changed subject | the silence is the signal, and it is the half that never gets written |
 | **What they asked to see twice** | the single most predictive line in a demo | a second look is a buying signal that costs them nothing to give and is therefore honest |
-| **Objections** | verbatim, with who said it | also appended to the objections month file |
+| **Objections** | verbatim, with who said it | the field `call-mining` reads first at its weekly run |
 | **Who else has to see it** | decision makers not in the room | this is the demo's real output: the next room, not this one |
 
 ### Output legs
 
-Same as `discovery`, with one change: **objections is the heavy leg on this cell** and an empty objections field on a demo is worth a line in `## Provenance` rather than a silent `/`. A demo that produced no resistance either did not reach anybody who decides, or the resistance was not asked for.
+Same as `discovery`, with one change: **objections is the heavy field on this cell** and an empty objections field on a demo is worth a line in `## Provenance` rather than a silent `/`. A demo that produced no resistance either did not reach anybody who decides, or the resistance was not asked for.
 
 `sync/crm`: `demo` to `proposal` only if the proposal call was booked in this call.
 
@@ -168,7 +167,6 @@ Same spine. `sync/crm` writes the closed state when the deal actually closes in 
 - What to ask in a discovery: [[02-wiki/03-sales-enablement/01-context/01-sales-process/discovery-framework.md]]
 - The stage list, the event that creates a deal and what moves it between stages: [[02-wiki/04-revenue-operations/01-context/01-data-model/deal-record.md]]
 - The department boundary: [[02-wiki/02-demand-generation/README.md]], [[02-wiki/03-sales-enablement/README.md]]
-- The month files the field lessons are appended to: [[06-learning/CLAUDE.md]]
 - The demo and proposal method: [[02-wiki/03-sales-enablement/01-context/05-collaterals/sales-deck-outline.md]], [[02-wiki/03-sales-enablement/01-context/01-sales-process/closing.md]], [[02-wiki/03-sales-enablement/01-context/05-collaterals/proposal-template.md]], [[02-wiki/03-sales-enablement/01-context/04-commercial/pricing.md]]
 - Gap sentinel, absolute dates, ground fields: [[.claude/rules/knowledge-format.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]

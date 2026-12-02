@@ -1,5 +1,5 @@
 ---
-description: "A client working session: account health carries the rep who does not adopt, the missing guardrail lands in the feature requests month file, and the objections leg stays off"
+description: "A client working session: account health carries the rep who does not adopt, the missing guardrail stays in the summary as a request, and no month file of 06-learning is written since call-mining writes them at its weekly run"
 tags: [trigger, client]
 max_turns: 80
 timeout_seconds: 900

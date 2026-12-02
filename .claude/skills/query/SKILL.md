@@ -94,7 +94,7 @@ Run whenever stop 0 framed a question, because only here is the outcome known:
       --answered full|partial|none [--mode pre-flight] [--path <path>]... [--gap "<one line>"]
 
 - `answered` has three values and is never a boolean: `partial` is the commonest real case, a thin answer whose gap already has a home.
-- `topic` is the recurrence key `sift` counts on, a short normalised subject, never the sentence.
+- `topic` is the recurrence key `scrutinize` counts on, a short normalised subject, never the sentence: a topic answered `none` or `partial` twice in a week is a page the brain lacks.
 - `STOP: no question given` records nothing. `STOP: outside the brain` is a gap and logs `--answered none`.
 
 `.claude/telemetry/` is git-ignored local exhaust, not knowledge, so the sensor line changes nothing the brain believes. A failed sensor write is reported in `## Trail`, never swallowed.

@@ -26,10 +26,10 @@ related: []
 | 5 | `public-sources` | `scout/voice` | the voice evidence; brand guidelines, taglines, pillars, subtopics, funnel | every page it fills is already confirmed |
 | 6 | `public-sources` | `brain-fill` | the step 1 report in `05-projects/complete-your-brain/03-artifacts/`, with `latest.md` and one `history.md` line | never: it closes ticket 1 |
 | 7 | `your-documents` | `ingest`, then `brain-fill` | each document the ticket asked for by name, landed as a dated source and written into its page | no document was handed over |
-| 8 | `your-crm` | `audit`, `data-model-extraction`, `win-loss/cohort`, `sync/entity` | the CRM analysis, the data model and the three records, the verdicts on the audience pages, the entity pages of the deals | no key and no export |
-| 9 | `your-calls` | `call-mining` | the answers to the nine questions, one dated file per kind under `06-learning/` | no notetaker is connected |
-| 10 | `your-calls` | `distil/learning`, then `brain-fill` | the counts of what recurred, then the pages written from them | stop 9 was skipped |
-| 11 | `your-contacts-and-outreach` | `list-build`, `icp-qualifier`, the sends reader of `audit`, then `brain-fill` | the entities that pass the ICP, our best emails and DMs | neither the mailbox nor the LinkedIn archive is available |
+| 8 | `your-crm` | `audit/crm`, `audit/data-model`, `win-loss/cohort`, `sync/entity` | the CRM analysis, the data model and the three records, the verdicts on the audience pages, the entity pages of the deals | no key and no export |
+| 9 | `your-calls` | `call-mining`, on the back catalogue | the answers to its questions, one dated file per kind under `06-learning/`, and the evidence file for `brain-fill` | no notetaker is connected and no transcript was exported into `09-sources/raw/` |
+| 10 | `your-calls` | `distil/learning`, then `brain-fill` | the wiki pages of the kinds from what recurred, then the strategist pages from the evidence file | stop 9 was skipped |
+| 11 | `your-contacts-and-outreach` | `list-build`, `icp-qualifier`, `sync/entity`, `audit/sends`, then `brain-fill` for the step report | the entities that pass the ICP, our best emails and DMs | neither the mailbox nor the LinkedIn archive is available |
 | 12 | `your-answers` | `brain-fill`, with `plan.py` | each answer written into its page, the operator as its source | the operator answers when they choose |
 
 **Stop 8 is the only stop that TESTS rather than collects.** Every other stop adds what the brain did not have. `win-loss/cohort` reads the deals that already closed and gives a verdict on what ticket 1 wrote from the public web, which is the first evidence a new brain gets that is an outcome rather than a claim. It writes no page and edits nothing it tested.
@@ -73,5 +73,5 @@ Every run leaves, in [[05-projects/complete-your-brain/history.md]], one line pe
 - The contract this file obeys: [[.claude/rules/sop-format.md]]
 - The project whose tickets run these stops: [[05-projects/complete-your-brain/map.md]]
 - Which ticket, skill and source fill each page: [[.claude/skills/brain-fill/schemas/page-sources.md]]
-- The nine questions stop 9 asks: [[.claude/skills/call-mining/schemas/questions.md]]
+- The questions stop 9 asks: [[.claude/skills/call-mining/schemas/questions.md]]
 - The evidence file shape: [[09-sources/CLAUDE.md]]

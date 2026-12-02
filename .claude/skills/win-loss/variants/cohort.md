@@ -13,7 +13,7 @@ The run over every closed deal of the sales pipeline at once. It reads the table
 
 ### Stop 1, the input and the small-corpus gate
 
-Open `derived/tables.json` in the snapshot folder that `scope.json` names, the output of `tables.build` in [[.claude/skills/audit/SKILL.md]]. Open `derived/winloss.json` beside it for the company counts, the source field, the lost reasons and the corpus close dates. Read these keys of `tables.json`, each a table of `{"won", "lost"}` counts:
+Open `derived/tables.json` in the snapshot folder that `scope.json` names, the output of `tables.build` in [[.claude/skills/audit/variants/crm.md]], stop 5. Open `derived/winloss.json` beside it for the company counts, the source field, the lost reasons and the corpus close dates. Read these keys of `tables.json`, each a table of `{"won", "lost"}` counts:
 
 | Key | Answers | Question |
 |---|---|---|

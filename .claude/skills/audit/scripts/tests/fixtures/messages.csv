@@ -1,0 +1,11 @@
+CONVERSATION ID,CONVERSATION TITLE,FROM,SENDER PROFILE URL,TO,RECIPIENT PROFILE URLS,DATE,SUBJECT,CONTENT,FOLDER,IS MESSAGE DRAFT
+2-AAA,,Pietro Example,https://www.linkedin.com/in/pietro-example,Luca Verdi,https://www.linkedin.com/in/luca-verdi,2026-09-01 10:00:00 UTC,,"Hi Luca, saw your post on picking errors at Verdi Foods.
+Open to compare notes?",INBOX,No
+2-AAA,,Luca Verdi,https://www.linkedin.com/in/luca-verdi,Pietro Example,https://www.linkedin.com/in/pietro-example,2026-09-02 08:30:00 UTC,,"Sure, happy to. Call me at +39 347 765 4321",INBOX,No
+2-BBB,,Pietro Example,https://www.linkedin.com/in/pietro-example,Sara Neri,https://www.linkedin.com/in/sara-neri,2026-09-03 10:00:00 UTC,,"Hi Sara, a question on your routes.",INBOX,No
+2-BBB,,Pietro Example,https://www.linkedin.com/in/pietro-example,Sara Neri,https://www.linkedin.com/in/sara-neri,2026-09-04 10:00:00 UTC,,A draft never sent.,INBOX,Yes
+2-CCC,,Anna Recruiter,https://www.linkedin.com/in/anna-recruiter,Pietro Example,https://www.linkedin.com/in/pietro-example,2026-09-04 09:00:00 UTC,A role for you,Are you open to a new role?,INBOX,No
+2-CCC,,Pietro Example,https://www.linkedin.com/in/pietro-example,Anna Recruiter,https://www.linkedin.com/in/anna-recruiter,2026-09-04 11:00:00 UTC,,"Not now, thanks.",INBOX,No
+2-DDD,,Pietro Example,https://www.linkedin.com/in/pietro-example,Marco Blu,https://www.linkedin.com/in/marco-blu,2026-09-05 10:00:00 UTC,,"<p>Hi Marco, one question on your warehouse.</p>",INBOX,No
+2-DDD,,Pietro Example,https://www.linkedin.com/in/pietro-example,Marco Blu,https://www.linkedin.com/in/marco-blu,2026-09-12 10:00:00 UTC,,"Marco, one more try: who plans the picking?",INBOX,No
+2-DDD,,Marco Blu,https://www.linkedin.com/in/marco-blu,Pietro Example,https://www.linkedin.com/in/pietro-example,2026-09-13 10:00:00 UTC,,I do. Let's talk.,INBOX,No

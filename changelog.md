@@ -26,3 +26,5 @@ Changes to the FORM of the system: a rule, a folder, a door contract, a template
 ## Eras
 
 **This file starts empty and that is correct.** The first line is written by the first change that moves the form.
+
+2026-12-02 | [skill] skills and their doors carried from gtm-brain 36d87d3, ticket 27 of GTM brains v1: the weekly learning-chain SOP, scrutinize, audit in three variants, list-build on Connections.csv, contact pages behind privacy_check.py, two new skills, sift and reconcile deleted -> [[.claude/sops/learning-chain.md]]

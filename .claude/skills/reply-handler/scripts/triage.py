@@ -2,12 +2,16 @@
 
 triage: python3 triage.py triage replies.csv [--seen earlier-replies.md ...] [--limit 30]
   Columns: id, from_name, from_email, company, date, subject, body (class may be present and empty).
-  Adds `auto_class` and `return_date`, and writes the CSV back in place:
+  First sets the quoted thread apart: `body` keeps their words, `quoted` the thread below them (the
+  attribution line, `>` lines, an original-message block), so our own message, its opt-out footer
+  included, is never read as theirs. A body that opens on the quote keeps its unquoted lines.
+  Adds `quoted`, `auto_class` and `return_date`, and writes the CSV back in place:
   - unsubscribe   an opt-out in any reply wins over every other reading
   - out of office an automatic reply; return_date when it states one as YYYY-MM-DD or DD/MM/YYYY
   - not a reply   a delivery failure or a system notice
   - handled       the id already appears in an earlier replies file
-  - empty         left to the reader: interested, objection, not now, referral or wrong person
+  - empty         left to the reader: data source, referral, wrong person, objection, not now,
+                  not interested, interested or question
   Rows past --limit get auto_class `over limit`.
 
 count: python3 triage.py count replies.csv
@@ -18,7 +22,8 @@ import csv
 import re
 import sys
 
-CLASSES = ("interested", "objection", "not now", "referral", "wrong person", "out of office", "unsubscribe")
+CLASSES = ("interested", "question", "objection", "not interested", "not now", "referral", "wrong person",
+           "data source", "out of office", "unsubscribe")
 UNSUBSCRIBE = re.compile(
     r"\b(unsubscribe|remove me|take me off|opt[- ]?out|do not (contact|email)|don'?t (contact|email) me|stop emailing|"
     r"cancellami|cancellatemi|toglietemi|rimuovetemi|rimuovermi|non (contattatemi|scrivetemi|contattarmi|scrivermi) piu'?)\b",
@@ -32,6 +37,23 @@ NOT_A_REPLY = re.compile(
 ISO = re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)\b")
 EURO = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)\b")
 COLUMNS = ("id", "from_name", "from_email", "company", "date", "subject", "body")
+ATTRIBUTION = re.compile(
+    r"^[ \t]*(On\b[^\n]{0,200}(\n[^\n]{0,200})?\bwrote:|Il\b[^\n]{0,200}(\n[^\n]{0,200})?\bha scritto:|"
+    r"-{2,} ?(Original Message|Messaggio originale|Forwarded message|Messaggio inoltrato) ?-{2,}|"
+    r"(From|Da): [^\n]+\n[ \t]*(Sent|Date|Inviato|Data): )", re.I | re.M)
+QUOTED_LINE = re.compile(r"^[ \t]*>[^\n]*\n?", re.M)
+
+
+def split_quoted(body):
+    """Their words and the quoted thread below them. Nothing of theirs is dropped: with no text above
+    the attribution the body stays whole, and only its `>` lines are set apart."""
+    body = body or ""
+    cut = ATTRIBUTION.search(body)
+    own, tail = body, ""
+    if cut and body[:cut.start()].strip():
+        own, tail = body[:cut.start()], body[cut.start():]
+    quoted = "".join(QUOTED_LINE.findall(own)) + tail
+    return QUOTED_LINE.sub("", own).strip(), quoted.strip()
 
 
 def return_date(text):
@@ -49,7 +71,7 @@ def seen_ids(paths):
     ids = set()
     for path in paths:
         with open(path, encoding="utf-8") as handle:
-            ids.update(re.findall(r"\bid:\s*([^\s,|)]+)", handle.read()))
+            ids.update(i.rstrip(".;:") for i in re.findall(r"\bid:\s*([^\s,|)]+)", handle.read()))
     return ids
 
 
@@ -71,12 +93,14 @@ def write(path, rows, fields):
 
 def triage(args):
     rows, fields = read(args.csv)
-    for extra in ("class", "auto_class", "return_date"):
+    for extra in ("quoted", "class", "auto_class", "return_date"):
         if extra not in fields:
             fields.append(extra)
     seen = seen_ids(args.seen)
     for number, row in enumerate(rows):
-        text = f"{row.get('subject', '')}\n{row.get('body', '')}"
+        own, quoted = split_quoted(row.get("body", ""))
+        row["body"], row["quoted"] = own, quoted or row.get("quoted") or ""
+        text = f"{row.get('subject', '')}\n{own}"
         row.setdefault("class", "")
         row["return_date"] = ""
         if number >= args.limit:

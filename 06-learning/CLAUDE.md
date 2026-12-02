@@ -69,7 +69,7 @@ Personal voice deltas never arrive: they distil on the desk into the voice file 
 
 ## What a write in here owes
 
-1. **Arrival from a call or from a corpus run.** [[.claude/skills/process-call/SKILL.md]] appends the field lessons of one call to the month file of their kind. A corpus run, [[.claude/skills/call-mining/SKILL.md]], reads many calls at once and writes its rows into the same month files, each with its `source:`. Where the two produce the same lesson, the corpus row wins and the call row is removed.
+1. **Arrival from the calls through one writer.** [[.claude/skills/call-mining/SKILL.md]] writes every kind a call feeds, once a week on the calls it has not read yet, as stop 1 of [[.claude/sops/learning-chain.md]], and once on a back catalogue, each row with its pointer back to the call. [[.claude/skills/process-call/SKILL.md]] writes the summary of one call and no row here. A win-loss read arrives from [[.claude/skills/win-loss/SKILL.md]], one per closed deal.
 2. **The kind folder and the date in the name**, [[.claude/rules/knowledge-format.md]] section 7.
 3. **Meaning here, numbers in `10-data/kpis/`.** A measurement never lands in this folder, only what it means.
 4. **Promotion by the operator's confirmation**, at the monthly check for a wiki page and at the quarterly pass for a foundation, never by a write the operator did not see.

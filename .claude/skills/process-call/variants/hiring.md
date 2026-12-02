@@ -72,12 +72,11 @@ Terms on the table.
 |---|---|
 | summary, log and index | always |
 | `sync/entity` | the person page and its typed rows, notability gated |
-| `## Market read` to `06-learning/competition/competition-encountered/` | only when the block opened |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | seeds | at most two, from the ideas field, attributed |
-| `sync/crm`, objections, VoC, feature request, company decision, knowledge proposal | off by construction. A hiring conversation is not a source of company knowledge |
+| `sync/crm`, company decision, knowledge proposal | off by construction. A hiring conversation is not a source of company knowledge |
 
-**One exception, and it is deliberate.** A candidate who names a structural fact about the market, a tool everybody uses, a role that has stopped existing, is `## Market read` and reaches `06-learning/` through that block, never through a knowledge proposal.
+**One exception, and it is deliberate.** A candidate who names a structural fact about the market, a tool everybody uses, a role that has stopped existing, is written in `## Market read`, and `call-mining` reads it at its weekly run, never through a knowledge proposal.
 
 ## What this schema does not do
 
@@ -92,4 +91,3 @@ Terms on the table.
 - Who the call hands us to work next: [[.claude/skills/process-call/schemas/referrals.md]]
 - Pitch scorecard and its stake field: [[.claude/skills/process-call/schemas/pitch-response.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]
-- The month files the market read is appended to: [[06-learning/CLAUDE.md]]

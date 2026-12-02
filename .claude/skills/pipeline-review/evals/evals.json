@@ -13,6 +13,7 @@
     "06-stop-crm-unreachable",
     "07-stop-stage-unknown",
     "08-not-for-forecast",
-    "09-not-for-crm-hygiene"
+    "09-not-for-crm-hygiene",
+    "10-stage-not-supported-by-calls"
   ]
 }

@@ -15,6 +15,10 @@ counted as one more signal, computed here from last_touch.
 Risk is high with two signals or more, or one decisive; watch with one; clear with
 none. Without --signals the risk column prints /, because no reading is not a
 clean reading.
+
+A contract whose end date is before --today is listed in its own group, past end
+date, no renewal recorded: a renewal recorded carries the new end date, so a past
+one in the base is an account at risk, never a row to skip.
 """
 
 import argparse
@@ -59,13 +63,16 @@ def main(argv):
         for row in read(args.signals):
             signals.setdefault(row.get("customer", ""), []).append(row)
 
-    inside, unknown, value_high = [], [], 0.0
+    inside, past, unknown, value_high = [], [], [], 0.0
     for row in read(args.customers):
         end = as_date(row.get("end_date"))
         if not end:
             unknown.append(row)
             continue
-        if end < today or end > horizon:
+        if end < today:
+            past.append((end, row))
+            continue
+        if end > horizon:
             continue
         notice = row.get("notice_days", "")
         notice_by = end - datetime.timedelta(days=int(notice)) if notice.isdigit() else None
@@ -100,6 +107,15 @@ def main(argv):
         print("No renewal ends in the window.")
     total = sum(as_number(r[1].get("value")) for r in inside)
     print(f"\n{len(inside)} renewals, {total:,.0f} in value" + (f", {value_high:,.0f} at high risk." if args.signals else "."))
+    if past:
+        print("\n## Past end date, no renewal recorded\n")
+        print("| Customer | Owner | Value | Ended | Days past | Last touch (days) |")
+        print("|---|---|---|---|---|---|")
+        for end, row in sorted(past, key=lambda r: r[0]):
+            last = as_date(row.get("last_touch"))
+            print(f"| {row.get('name') or row.get('customer')} | {row.get('owner') or '/'} | {as_number(row.get('value')):,.0f} | "
+                  f"{end.isoformat()} | {(today - end).days} | {(today - last).days if last else '/'} |")
+        print(f"\n{len(past)} past their end date, {sum(as_number(r[1].get('value')) for r in past):,.0f} in value.")
     if unknown:
         print("\n## End date unknown\n")
         print("| Customer | Owner | Value |")

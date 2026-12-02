@@ -11,7 +11,7 @@ related: []
 
 > **What this page is for.** The objects of the company's CRM, how they link, when each record is born and what each event changes, and the conventions every write follows. `sync` opens it at every run, and each object has its record page: [[02-wiki/04-revenue-operations/01-context/01-data-model/company-record.md]], [[02-wiki/04-revenue-operations/01-context/01-data-model/contact-record.md]], [[02-wiki/04-revenue-operations/01-context/01-data-model/deal-record.md]].
 >
-> **How to fill it.** The base is the company's own CRM. `data-model-extraction` reads its objects, its pipelines and the links between them; an interview with whoever runs the CRM gives when each record is born and what each event sets. The reading adapts to the CRM it meets: its own objects, under its own names. Two sections ship written, The boundary and The conventions every write follows: they are how this brain writes to any CRM. Then read the starting model at the bottom against the rest.
+> **How to fill it.** The base is the company's own CRM. `audit`, variant `data-model`, reads its objects, its pipelines and the links between them; an interview with whoever runs the CRM gives when each record is born and what each event sets. The reading adapts to the CRM it meets: its own objects, under its own names. Two sections ship written, The boundary and The conventions every write follows: they are how this brain writes to any CRM. Then read the starting model at the bottom against the rest.
 >
 > **When the company departs from this guide.** A CRM with more objects, a partner, an investor, a ticket, lists them in The objects, each with a record page of its own.
 

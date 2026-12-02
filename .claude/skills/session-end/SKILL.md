@@ -35,7 +35,7 @@ One weight: every close is light. Several chats run at once by design, so a clos
 
 Read back what happened: files written, decisions taken, todos moved, open loops left. Never speculate, never credit work with no artifact. No artifact and no decision: `STOP: nothing to close`. The block is still closed through the script of stop 4, `Done` reading none with the reason, and no gate is shown, because nothing else is proposed.
 
-Four fields, and the compile asks nothing: `Done`, `Decisions`, `Carries`, and `SOP candidate` when the session produced one. `SOP candidate` is the one lane for a reusable procedure that emerged mid-task, which no sensor can see, [[.claude/skills/sift/SKILL.md]] trigger 4: a candidate named here carries `trust: trusted`, where one `sift` proposes alone carries `trust: candidate`. A session that produced none omits the field.
+Four fields, and the compile asks nothing: `Done`, `Decisions`, `Carries`, and `SOP candidate` when the session produced one. `SOP candidate` is the one lane for a reusable procedure that emerged mid-task, which no reading of the conversations finds later, since a procedure is seen only by the one who walked it: a candidate named here carries `trust: trusted`. A session that produced none omits the field.
 
 ### Stop 2, route decisions by scope
 

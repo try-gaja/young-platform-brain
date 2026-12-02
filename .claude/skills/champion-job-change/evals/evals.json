@@ -1,9 +1,9 @@
 {
   "skill": "champion-job-change",
   "version": 1,
-  "status": "7 cases, not yet run",
+  "status": "8 cases, not yet run",
   "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
-  "note": "Seven cases written at birth on 2026-11-22, not yet run: an enrichment export with a mover, a promotion and no change, the STOP on nobody to watch, on a check already run today and on no lookup tool, the Not-for case routed to signal-scan, the generic draft on skeleton pages, and a filled persona that must shape the draft.",
+  "note": "Seven cases written at birth on 2026-11-22, not yet run: an enrichment export with a mover, a promotion and no change, the STOP on nobody to watch, on a check already run today and on no lookup tool, the Not-for case routed to signal-scan, the generic draft on skeleton pages, and a filled persona that must shape the draft. Case 08, added on 2026-12-02: a row holding only a new domain is reported to check, never as a move.",
   "cases": [
     "01-export-movers",
     "02-no-one-stop",
@@ -11,6 +11,7 @@
     "04-already-checked",
     "05-empty-pages-generic",
     "06-no-lookup-tool",
-    "07-persona-shapes-draft"
+    "07-persona-shapes-draft",
+    "08-domain-alone-to-check"
   ]
 }

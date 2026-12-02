@@ -69,11 +69,10 @@ Continuing or leaving.
 |---|---|
 | summary, sync/entity, log and index | always |
 | company decision | adopting or dropping a vendor is a company decision when it changes what a team does daily. Through chat, only when decisive |
-| `## Market read` to `06-learning/competition/competition-encountered/` | when the block opened |
 | `## Referrals` to the entity layer | at `introduction-offered` or `name-usable`, per the block's own rule. `mentioned` stays in the summary alone |
 | `## Their sales motion` | stays in the summary. It leaves it only when the same move is seen twice, and then as a knowledge proposal |
 | seeds | at most two, lookup first |
-| `sync/crm`, objections, VoC, feature request | off. We are the buyer here |
+| `sync/crm` | off. We are the buyer here |
 
 ## What this schema does not do
 
@@ -87,4 +86,3 @@ Continuing or leaving.
 - Who the call hands us to work next: [[.claude/skills/process-call/schemas/referrals.md]]
 - The stack, which vendor fills each role: [[.claude/tools/connections.md]]
 - Entity clusters and the notability gate: [[03-entities/CLAUDE.md]]
-- The month files the market read is appended to: [[06-learning/CLAUDE.md]]

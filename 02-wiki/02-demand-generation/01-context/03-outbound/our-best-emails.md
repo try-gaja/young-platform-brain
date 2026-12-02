@@ -11,11 +11,11 @@ related: []
 
 > **What this page is for.** The emails that worked, kept as they were sent, one section per email. From the first section on, this is the page a drafting skill reads first.
 >
-> **How to fill it.** From the company's own sends: the emails that got a reply worth having, pasted from the sequencer or the inbox. The first two sequences are drafted from the calls, once analysed, and stay until a sent email replaces them. An email from another sender that would work for this offer enters rewritten for it, and Why it worked says so.
+> **How to fill it.** From the company's own sends: the emails the team sent that got a reply worth having, read from the export of its mailbox by `audit`, variant `sends`. Only what the team sent enters: a sequence drafted from the calls goes to [[02-wiki/02-demand-generation/01-context/03-outbound/email-frameworks.md]].
 >
 > **When the company departs from this guide.** A company that does no outbound by email leaves this page empty and fills Our best DMs.
 
-**Our best emails are the emails that worked, kept as they were sent, and emails from other senders rewritten for our offer.**
+**Our best emails are the emails that worked, kept as they were sent.**
 
 **Our best emails and [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-dms.md]] are interchangeable.** An example sits on the page of the channel it was written for, as a trace to start from: an email here can be cut to a DM and a DM there can be written as an email. Each example sits on one page only.
 

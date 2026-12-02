@@ -9,7 +9,7 @@
 # whose declared `outcome` lands in `08-inbox/` routes its write through here. That is
 # the same rule update/memory already states for the four memory homes, and it is there
 # because a list of callers goes stale the day a fourth writer exists. Today the writers
-# are `sift`, `ingest` and `brain-lint`.
+# are `ingest` and `brain-lint`.
 #
 # It never checks out a branch, never touches HEAD, never touches the index and never
 # touches the working tree. The commit is built with plumbing from the current HEAD tree

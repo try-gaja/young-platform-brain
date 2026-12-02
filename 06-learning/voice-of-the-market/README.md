@@ -12,7 +12,7 @@ marker: CANONICAL
 
 What buyers said out loud: what they pushed back on, and the words they used for the problem. Who they compared you to is the group [[06-learning/competition/README.md]]. The format, the lifecycle and the wiki page each kind is counted against are in [[06-learning/CLAUDE.md]].
 
-**`process-call` writes both kinds**, on prospect and client calls, one month file per kind, append-only, whoever was in the room, [[.claude/skills/process-call/SKILL.md]].
+**`call-mining` writes both kinds**, from the week's calls, one month file per kind, append-only, [[.claude/skills/call-mining/SKILL.md]]. Objections come from prospect calls only: delivery friction from a client is no resistance to buying.
 
 | Kind | Folder | File |
 |---|---|---|

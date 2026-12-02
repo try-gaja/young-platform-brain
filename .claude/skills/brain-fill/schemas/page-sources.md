@@ -17,8 +17,8 @@ One row per page of the template: the ticket of the onboarding project, [[05-pro
 |---|---|---|
 | `public-sources` | `scout` reads the site, LinkedIn, the press and three competitors the operator confirms; `brain-fill` writes each page as a go-to-market strategist and the operator confirms it | written by us |
 | `your-documents` | the ticket asks for each document by name, the team uploads it, `ingest` turns it into the page | a skeleton the team fills from its documents |
-| `your-calls` | `call-mining` reads the recorded calls and hands `brain-fill` what each page needs | a skeleton the team fills from its calls |
-| `your-crm` | `audit` reads the CRM through a read-only key, and `data-model-extraction`, still to build, reads its schema into the data model | a skeleton the team fills from its CRM |
+| `your-calls` | `call-mining` reads the recorded calls into the learning kinds, `distil/learning` raises them to the kinds' wiki pages, and `brain-fill` writes the other pages from the evidence file `call-mining` hands it | a skeleton the team fills from its calls |
+| `your-crm` | `audit`, variant `crm`, reads the CRM through a read-only key, and variant `data-model` reads its schema into the data model, the three records and the awareness stages | a skeleton the team fills from its CRM |
 | `your-contacts-and-outreach` | the team's mailbox and its LinkedIn data archive: the people it deals with and the messages it sent | a skeleton the team fills from its sends |
 | `craft` | nobody: ours, shipped finished, the same at every company | finished |
 
@@ -83,7 +83,7 @@ One row per page of the template: the ticket of the onboarding project, [[05-pro
 | [[02-wiki/01-product-marketing/01-context/01-messaging/taglines.md]] | `public-sources` | `scout/voice`, `brain-fill` | site, positioning |
 | [[02-wiki/01-product-marketing/01-context/01-messaging/faq.md]] | `public-sources` | `scout/company`, `brain-fill` | the site's own FAQ, plus the questions the pages above raise |
 | [[02-wiki/01-product-marketing/01-context/01-messaging/selling-propositions.md]] | `your-calls` | `call-mining`, `brain-fill` | recorded calls |
-| [[02-wiki/01-product-marketing/01-context/01-messaging/voice-of-customer.md]] | `your-calls` | `call-mining`, `brain-fill` | recorded calls |
+| [[02-wiki/01-product-marketing/01-context/01-messaging/voice-of-customer.md]] | `your-calls` | `call-mining`, `distil/learning` | recorded calls |
 | [[02-wiki/01-product-marketing/01-context/01-messaging/buyer-journey.md]] | `your-documents` | `ingest`, `brain-fill` | the team's buyer journey document; without one, questions in `your-answers` |
 | [[02-wiki/01-product-marketing/01-context/02-personas/_TEMPLATE/profile.md]] | `public-sources` | `scout/audience`, `brain-fill` | testimonials with the role of who speaks, job ads, the three competitors' sites |
 | [[02-wiki/01-product-marketing/01-context/02-personas/_TEMPLATE/approach.md]] | `public-sources` | `brain-fill` | the profile, entry wedges, messaging |
@@ -100,15 +100,15 @@ One row per page of the template: the ticket of the onboarding project, [[05-pro
 | [[02-wiki/02-demand-generation/01-context/01-motion/entry-wedges.md]] | `public-sources` | `scout/narrative`, `brain-fill`, which ideates them where the company gives nothing away | what the site gives away, the ads in the Meta and LinkedIn ad libraries |
 | [[02-wiki/02-demand-generation/01-context/01-motion/gtm-maturity-ladder.md]] | `craft` | none | ships written |
 | [[02-wiki/02-demand-generation/01-context/01-motion/prospect-experience.md]] | `public-sources` | `brain-fill` | entry wedges, the channels the company runs |
-| [[02-wiki/02-demand-generation/01-context/02-signals/buying-triggers.md]] | `your-calls` | `call-mining`, `brain-fill` | recorded calls |
+| [[02-wiki/02-demand-generation/01-context/02-signals/buying-triggers.md]] | `your-calls` | `call-mining`, `distil/learning` | recorded calls |
 | [[02-wiki/02-demand-generation/01-context/02-signals/signal-library.md]] | `craft` | none | ships written |
 | [[02-wiki/02-demand-generation/01-context/02-signals/signal-taxonomy.md]] | `public-sources` | `brain-fill` | ICP, segments, problem, case studies, signal library |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/dm-craft.md]] | `craft` | none | ships written |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/dm-frameworks.md]] | `craft` | `call-mining`, `brain-fill` add the company's own | ships written; the calls add to it |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/email-craft.md]] | `craft` | none | ships written |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/email-frameworks.md]] | `craft` | `call-mining`, `brain-fill` add the company's own | ships written; the calls add to it |
-| [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-dms.md]] | `your-contacts-and-outreach` | a reader of the sent messages, to build; `brain-fill` | `messages.csv` of the LinkedIn data archive |
-| [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-emails.md]] | `your-contacts-and-outreach` | a reader of the sent messages, to build; `brain-fill` | the sent mail of the team's mailbox |
+| [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-dms.md]] | `your-contacts-and-outreach` | `audit/sends` | `messages.csv` of the LinkedIn data archive |
+| [[02-wiki/02-demand-generation/01-context/03-outbound/our-best-emails.md]] | `your-contacts-and-outreach` | `audit/sends` | the `.mbox` export of the team's mailbox |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/outreach-guidelines.md]] | `public-sources` | `brain-fill` | offerings, for the destination language |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/outreach-playbook.md]] | `craft` | none | ships written |
 | [[02-wiki/02-demand-generation/01-context/03-outbound/sell-by-chat.md]] | `craft` | none | ships written |
@@ -130,7 +130,7 @@ One row per page of the template: the ticket of the onboarding project, [[05-pro
 | [[02-wiki/03-sales-enablement/01-context/01-sales-process/discovery-framework.md]] | `craft` | none | ships written |
 | [[02-wiki/03-sales-enablement/01-context/01-sales-process/multithreading.md]] | `craft` | none | ships written |
 | [[02-wiki/03-sales-enablement/01-context/01-sales-process/objection-handling.md]] | `craft` | none | ships written |
-| [[02-wiki/03-sales-enablement/01-context/01-sales-process/objection-library.md]] | `your-calls` | `call-mining`, `brain-fill` | recorded calls |
+| [[02-wiki/03-sales-enablement/01-context/01-sales-process/objection-library.md]] | `your-calls` | `call-mining`, `distil/learning` | recorded calls |
 | [[02-wiki/03-sales-enablement/01-context/01-sales-process/posture.md]] | `craft` | none | ships written |
 | [[02-wiki/03-sales-enablement/01-context/01-sales-process/qualification.md]] | `craft` | none | ships written |
 | [[02-wiki/03-sales-enablement/01-context/02-scripts/cold-call.md]] | `your-documents` | `ingest`, `brain-fill` | the team's call scripts |
@@ -156,14 +156,14 @@ One row per page of the template: the ticket of the onboarding project, [[05-pro
 
 | Page | Ticket | Skills | Sources |
 |---|---|---|---|
-| [[02-wiki/04-revenue-operations/01-context/01-data-model/data-model.md]] | `your-crm` | `data-model-extraction`, `brain-fill` | the CRM schema; the meanings through `your-answers` |
-| [[02-wiki/04-revenue-operations/01-context/01-data-model/company-record.md]] | `your-crm` | `data-model-extraction`, `brain-fill` | the CRM schema; the meanings through `your-answers` |
-| [[02-wiki/04-revenue-operations/01-context/01-data-model/contact-record.md]] | `your-crm` | `data-model-extraction`, `brain-fill` | the CRM schema; the meanings through `your-answers` |
-| [[02-wiki/04-revenue-operations/01-context/01-data-model/deal-record.md]] | `your-crm` | `data-model-extraction`, `audit`, `brain-fill` | the CRM schema and its stages; the meanings through `your-answers` |
+| [[02-wiki/04-revenue-operations/01-context/01-data-model/data-model.md]] | `your-crm` | `audit/data-model`, `brain-fill` | the CRM schema; the meanings through `your-answers` |
+| [[02-wiki/04-revenue-operations/01-context/01-data-model/company-record.md]] | `your-crm` | `audit/data-model`, `brain-fill` | the CRM schema; the meanings through `your-answers` |
+| [[02-wiki/04-revenue-operations/01-context/01-data-model/contact-record.md]] | `your-crm` | `audit/data-model`, `brain-fill` | the CRM schema; the meanings through `your-answers` |
+| [[02-wiki/04-revenue-operations/01-context/01-data-model/deal-record.md]] | `your-crm` | `audit/data-model`, `brain-fill` | the CRM schema and its stages; the meanings through `your-answers` |
 | [[02-wiki/04-revenue-operations/01-context/01-data-model/entity-record.md]] | `craft` | none | ships written |
 | [[02-wiki/04-revenue-operations/01-context/02-scoring/account-scoring.md]] | `public-sources` | `brain-fill`; then `win-loss/cohort` in `your-crm` | ICP, segments; then the closed deals |
 | [[02-wiki/04-revenue-operations/01-context/02-scoring/account-tiering.md]] | `craft` | none | ships written |
-| [[02-wiki/04-revenue-operations/01-context/02-scoring/awareness-stages.md]] | `your-crm` | `audit`, `brain-fill` | the touches the CRM records |
+| [[02-wiki/04-revenue-operations/01-context/02-scoring/awareness-stages.md]] | `your-crm` | `audit/data-model` | the lifecycle or deal stages the CRM holds; otherwise a question in `your-answers` |
 
 ## Customer success
 
@@ -184,7 +184,7 @@ The area ships empty, its door listing the pages it can hold, [[02-wiki/05-custo
 | Home | Ticket | Skills | Sources |
 |---|---|---|---|
 | `03-entities/org/{slug}/`, each company with a deal in scope | `your-crm` | `audit`, `sync/entity` | the CRM |
-| `03-entities/org/{slug}/` and `03-entities/people/contacts/{slug}.md` | `your-contacts-and-outreach` | `list-build` and `icp-qualifier` on the LinkedIn archive; a reader of the mailbox, to build | `Connections.csv` of the LinkedIn data archive, the team's mailbox |
+| `03-entities/org/{slug}/` and `03-entities/people/contacts/{slug}.md` | `your-contacts-and-outreach` | `list-build` and `icp-qualifier` on the LinkedIn archive, then `sync/entity` for the contact pages | `Connections.csv` of the LinkedIn data archive, the team's mailbox |
 | `06-learning/`, its six groups | `your-calls` | `call-mining`, `distil/learning` | recorded calls |
 | [[07-memory/MEMORY.md]], the current state | `public-sources` | `brain-fill` | site, LinkedIn, press |
 | [[07-memory/MEMORY.md]], the strategic priorities | none: [[QUICKSTART.md]] asks them | | the operator |
