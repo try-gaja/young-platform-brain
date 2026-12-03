@@ -19,7 +19,7 @@ Its first onboarding step is done: gaja wrote it from the company's public sourc
 - **Ask the brain.** `query` answers from your pages, names the ones it used and says what it does not know.
 - **Change your ICP once.** The ICP lives on one page and every guide that uses it links to it, so the next task reads the new version.
 
-58 skills in all: `ls .claude/skills/` lists them, and `.claude/sops/` holds the chains that hand work from one to the next.
+59 skills in all: `ls .claude/skills/` lists them, and `.claude/sops/` holds the chains that hand work from one to the next.
 
 ## How it is built
 

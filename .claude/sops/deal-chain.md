@@ -66,11 +66,11 @@ Identical to its role in [[.claude/sops/prospecting-chain.md]] and not redefined
 
 Three: the field lessons land in the company layer, where a second account can count them, and the seeds on the desk of the operator who was in the room:
 
-- **Objections** to `06-learning/voice-of-the-market/objections/{YYYY-MM}-objections.md`, written by stop 2, per [[06-learning/CLAUDE.md]].
+- **Objections** to `06-learning/voice-of-the-market/objections/{YYYY-MM}-objections.md`, written once a week by `call-mining`, stop 1 of [[.claude/sops/learning-chain.md]], per [[06-learning/CLAUDE.md]].
 - **Verbatim voice of the customer** to `06-learning/voice-of-the-market/voice-of-customer/{YYYY-MM}-voice-of-customer.md`, same rule.
 - **Content seeds** to `12-workspace/05-inbox/{YYYY-MM}-seeds.md`, which is the entry contract of [[.claude/sops/content-chain.md]].
 
-The company tier in [[06-learning/CLAUDE.md]] receives a lesson only when a second organisation reproduces it. The two tiers and their promotion rule belong to `12-workspace/03-learning/README.md` and are not restated here.
+A lesson reaches its kind's wiki page only when a second organisation repeats it, counted by `distil/learning` at stop 3 of [[.claude/sops/learning-chain.md]], per [[06-learning/CLAUDE.md]].
 
 ## 7. Audit trail
 
