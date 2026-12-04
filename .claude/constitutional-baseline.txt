@@ -1,6 +1,6 @@
 # Written ONLY by .claude/hooks/apply-constitutional.sh.
 # Hand-editing this file is the thing it exists to detect.
-432d4492a4f82f6382890631868dde2ecc514a006a77c827bf64288cbef2f4bd  .claude/rules/banned-formulas.md
+9b09e29e3ffa2067ee66ea3edb92c8704919e4f3bade5a261b652c2c6d98309c  .claude/rules/banned-formulas.md
 938695eac5f13ca416ffc4b89c7bcb0d51153d2b70abc21dff30ef9dd33a774e  .claude/rules/input-scan.md
 e63e086500383c012584e933d452aadfab9faa7e13cd7074cea8f1b8569bd534  .claude/rules/knowledge-format.md
 f18f93ea66b7291604c08496abd62ade6bca8e3c94e07aa4501b33a2267236b7  .claude/rules/naming-and-paths.md

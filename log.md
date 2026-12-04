@@ -24,4 +24,7 @@ Entity-tagged timeline of what HAPPENED, newest-first. Its twin is [[changelog.m
 **This file starts empty and that is correct.** The first line is written by the first bundle that changes something.
 
 2026-12-03 | [brain] README counts 59 skills, the number on disk -> [[README.md]]
-2026-12-02 | [brain] **The skills of gtm-brain 36d87d3**: call-mining once a week as stop 1 of the learning-chain, scrutinize reads the week's conversations, audit gains data-model and sends, campaign-review and customer-handoff born, sift and reconcile gone -> [[.claude/sops/learning-chain.md]]
+2026-12-02 | [brain] **The skills of gtm-brain 36d87d3**: call-mining once a week as stop 1 of the learning-chain, scrutinize reads the week's conversations, audit gains data-model and sends, campaign-review and customer-handoff born, sift and reconcile gone -> [[.claude/sops/learning-chain.md]]## 2026-12
+
+2026-12-04 | [brain] README says the brain improves itself once a week through the learning chain, each write on the operator's yes; the voice rule names roles -> [[README.md]]
+

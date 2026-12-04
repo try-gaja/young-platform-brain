@@ -144,8 +144,8 @@ Rule: write the operational instruction, not the metaphor.
 
 | Voice | Register | Most dangerous |
 |---|---|---|
-| Pietro | operator energy, precision over eloquence, controlled, stoic | AI vocab clusters (erase technical specificity), faux-intellectual aphorisms (undermine systems thinking), promotional inflation (contradicts *"show the work"*) |
-| Gianluca | practitioner energy, commercial, narrative, sharp | LinkedIn cliche clusters (erase directness), engagement bait (contradicts *"earn it"*), hollow process language (undermines deal-level specificity) |
+| The operator | operator energy, precision over eloquence, controlled, stoic | AI vocab clusters (erase technical specificity), faux-intellectual aphorisms (undermine systems thinking), promotional inflation (contradicts *"show the work"*) |
+| The seller | practitioner energy, commercial, narrative, sharp | LinkedIn cliche clusters (erase directness), engagement bait (contradicts *"earn it"*), hollow process language (undermines deal-level specificity) |
 
 ## 6. Final tests
 
@@ -154,4 +154,4 @@ Rule: write the operational instruction, not the metaphor.
 | Specificity | Could a line appear unchanged in another founder's post? Then it is not specific enough |
 | Interchangeability | Could any GTM agency, sales consultant or AI assistant have written it? Then it is wrong |
 | Density | Read aloud: more than 2 banned patterns in one piece = revise to 1 or 0 |
-| Voice | Would Pietro or Gianluca say it in a discovery call without it feeling performed? |
+| Voice | Would the operator or the seller say it in a discovery call without it feeling performed? |

@@ -8,6 +8,8 @@ A GTM brain is a repository that holds a company's go-to-market knowledge and th
 
 Its first onboarding step is done: gaja wrote it from the company's public sources. The next steps fill it from your documents, your CRM, your calls and your contacts, and from then on it grows from the work.
 
+Once a week it improves itself: the learning chain reads the week's calls and your conversations with Claude, and proposes the objections, the buyer's words and the corrections worth keeping. Nothing is written without your yes.
+
 **Start at [QUICKSTART.md](QUICKSTART.md).**
 
 ## What you can do with it
