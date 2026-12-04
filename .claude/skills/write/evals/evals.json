@@ -1,0 +1,19 @@
+{
+  "skill": "write",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-post-from-plan",
+    "02-hook-five-options",
+    "03-hook-no-real-number",
+    "04-two-ideas-stop",
+    "05-no-voice-stops",
+    "06-scheduled-one-file",
+    "07-spec-unresolved",
+    "08-duplicate-draft",
+    "09-not-for-outreach",
+    "10-not-for-content-plan"
+  ]
+}

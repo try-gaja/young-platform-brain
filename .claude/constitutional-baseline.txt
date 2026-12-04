@@ -1,0 +1,10 @@
+# Written ONLY by .claude/hooks/apply-constitutional.sh.
+# Hand-editing this file is the thing it exists to detect.
+9b09e29e3ffa2067ee66ea3edb92c8704919e4f3bade5a261b652c2c6d98309c  .claude/rules/banned-formulas.md
+938695eac5f13ca416ffc4b89c7bcb0d51153d2b70abc21dff30ef9dd33a774e  .claude/rules/input-scan.md
+e63e086500383c012584e933d452aadfab9faa7e13cd7074cea8f1b8569bd534  .claude/rules/knowledge-format.md
+f18f93ea66b7291604c08496abd62ade6bca8e3c94e07aa4501b33a2267236b7  .claude/rules/naming-and-paths.md
+088abc0fcdd4d1e8472495befc9d17fb5a376afed32466da52cb7673b28b7b25  .claude/rules/security-baseline.md
+8ed3dec3ddd52b82a6efa2b33037b2739c9e2b618dac9312aaf4a4ee507c4d15  .claude/rules/skill-format.md
+0ca1150cc3684d516e0d9a74bcd2e0f3b603ea75ddf4280feb84546da0bcc2f5  .claude/rules/sop-format.md
+6e4f44b5344f697f3215c0d914daa7dee1772bafaa571349cc6a615a04644c80  CLAUDE.md

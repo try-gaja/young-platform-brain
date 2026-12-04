@@ -1,0 +1,18 @@
+{
+  "skill": "post-performance-track",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-flip-delta-metrics",
+    "02-no-metrics-still-flips",
+    "03-not-published-stops",
+    "04-ambiguous-post",
+    "05-already-tracked",
+    "06-banned-formula-via-inbox",
+    "07-recurring-edit-to-distil",
+    "08-not-for-write",
+    "09-not-for-content-plan"
+  ]
+}

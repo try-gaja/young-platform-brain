@@ -1,0 +1,19 @@
+{
+  "skill": "session-start",
+  "version": 6,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-first-open-of-the-day",
+    "02-nth-open-claims-the-next-number",
+    "03-carryover-reaches-the-brief",
+    "04-rhythm-rows-of-today",
+    "05-refused-fetch-continues",
+    "06-no-operator-stops",
+    "07-workstream-taken-stops",
+    "08-lookup-is-not-a-session-open",
+    "09-not-for-daily-brief",
+    "10-not-for-session-end"
+  ]
+}

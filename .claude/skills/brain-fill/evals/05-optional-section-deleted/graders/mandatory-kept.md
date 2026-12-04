@@ -1,0 +1,6 @@
+---
+type: regex
+target: { source: file, path: "01-foundations/01-identity/leadership-team.md" }
+pattern: '^## Founders$'
+flags: m
+---

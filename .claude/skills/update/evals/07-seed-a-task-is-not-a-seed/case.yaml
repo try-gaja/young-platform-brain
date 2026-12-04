@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 07-seed-a-task-is-not-a-seed
+context:
+  scaffold_script: scaffold.sh

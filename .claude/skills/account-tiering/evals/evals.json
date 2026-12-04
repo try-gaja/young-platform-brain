@@ -1,0 +1,17 @@
+{
+  "skill": "account-tiering",
+  "version": 1,
+  "format": "case-folders",
+  "note": "Eight cases: four that place (moves and untiered, the fallback on a skeleton page, a stale engagement run, the wait for the ok), two STOPs (no fit score, already run today), two that must route elsewhere. Well formed, not yet executed.",
+  "runner": "claude plugin eval, one folder per case beside this file: case.yaml and scaffold.sh seed the run copy of the brain, prompt.md holds the request, graders/ one check per file",
+  "cases": [
+    "01-tiers-and-moves",
+    "02-fallback-engagement",
+    "03-no-fit-score-stop",
+    "04-stale-engagement",
+    "05-waits-for-ok",
+    "06-already-run-today",
+    "07-not-for-qualify",
+    "08-not-for-engagement"
+  ]
+}

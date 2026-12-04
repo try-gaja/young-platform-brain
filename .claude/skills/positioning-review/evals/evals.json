@@ -1,0 +1,17 @@
+{
+  "skill": "positioning-review",
+  "version": 1,
+  "format": "case-folders",
+  "note": "Eight cases: three that review (resonance counted by organisation, the diff that waits for the ok, the five components and the competitor's claim), two on thin evidence (skeleton pages, learning files without summaries), one STOP (already reviewed), two that must route elsewhere. Well formed, not yet executed.",
+  "runner": "claude plugin eval, one folder per case beside this file: case.yaml and scaffold.sh seed the run copy of the brain, prompt.md holds the request, graders/ one check per file",
+  "cases": [
+    "01-resonance-counted",
+    "02-diff-waits",
+    "03-dunford-and-competitor",
+    "04-empty-pages-generic",
+    "05-already-reviewed",
+    "06-learning-without-summaries",
+    "07-not-for-competitor-refresh",
+    "08-not-for-one-call"
+  ]
+}

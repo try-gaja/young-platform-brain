@@ -1,0 +1,18 @@
+{
+  "skill": "project-builder",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-nothing-before-the-yes",
+    "02-stale-carries-evidence",
+    "03-one-project-per-run",
+    "04-nothing-earns-a-project",
+    "05-approved-project-from-template",
+    "06-declined-row-not-reproposed",
+    "07-list-empty",
+    "08-stale-unverified",
+    "09-not-for-capturing-a-todo"
+  ]
+}

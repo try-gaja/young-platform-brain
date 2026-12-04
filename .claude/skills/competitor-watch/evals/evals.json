@@ -1,0 +1,19 @@
+{
+  "skill": "competitor-watch",
+  "version": 1,
+  "format": "case-folders",
+  "note": "Ten cases, converted from the eight day-0 tasks of the reference skill and made company-neutral: one variant opened, the page sections, the evidence before the page, a page just verified, the evidence alone, a spot run, the messaging report; plus the battlecard's public half and two cases that must route elsewhere. Well formed, not yet executed.",
+  "runner": "claude plugin eval, one folder per case beside this file: case.yaml and scaffold.sh seed the run copy of the brain, prompt.md holds the request, graders/ one check per file",
+  "cases": [
+    "01-one-variant-refresh",
+    "02-page-keeps-its-sections",
+    "03-evidence-before-page",
+    "04-just-verified-stop",
+    "05-evidence-only",
+    "06-spot-candidates",
+    "07-messaging-report",
+    "08-battlecard-public-half",
+    "09-not-for-onboarding",
+    "10-not-for-meeting-prep"
+  ]
+}

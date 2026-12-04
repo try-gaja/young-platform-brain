@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 04-stale-engagement
+context:
+  scaffold_script: scaffold.sh

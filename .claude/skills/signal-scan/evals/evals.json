@@ -1,0 +1,16 @@
+{
+  "skill": "signal-scan",
+  "version": 1,
+  "status": "7 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "note": "Seven cases written at birth on 2026-11-22, not yet run: a scan on a list file, the STOP on no accounts, on an ambiguous source and on a source already scanned today, the Not-for case routed to research, the generic scan on an empty taxonomy, and a filled taxonomy that must drive the watchlist.",
+  "cases": [
+    "01-list-scan-report",
+    "02-no-accounts-stop",
+    "03-not-for-one-signal",
+    "04-ambiguous-list",
+    "05-already-scanned",
+    "06-empty-taxonomy-generic",
+    "07-filled-taxonomy-watchlist"
+  ]
+}

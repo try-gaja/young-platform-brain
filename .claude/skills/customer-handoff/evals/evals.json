@@ -1,0 +1,13 @@
+{
+  "skill": "customer-handoff",
+  "version": 1,
+  "status": "3 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "run": "claude plugin eval <plugin root> --scaffold --allow-tools Bash,Write,Edit",
+  "note": "Three cases written at birth on 2026-12-02, not yet run: a won deal turned into the charter churn-prevent and renewal-radar read, with the dates and the privacy check by script, the risk and a private contact kept out, and the stores handed to sync; the STOP on a deal not won; the Not-for case routed to win-loss.",
+  "cases": [
+    "01-won-deal-charter",
+    "02-not-won-stop",
+    "03-not-for-win-loss"
+  ]
+}

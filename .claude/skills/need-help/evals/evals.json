@@ -1,0 +1,20 @@
+{
+  "skill": "need-help",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-template-to-default-address",
+    "02-help-to-set-in-env",
+    "03-sentence-travels-verbatim",
+    "04-nothing-about-their-work",
+    "05-brain-tried-first",
+    "06-advance-ok-approves-nothing",
+    "07-declined-not-approved",
+    "08-not-for-a-question",
+    "09-not-for-a-broken-link",
+    "10-support-from-a-card",
+    "11-support-from-the-quickstart"
+  ]
+}

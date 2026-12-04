@@ -1,0 +1,6 @@
+{
+  "skill": "design",
+  "format": "claude plugin eval case folders",
+  "cases": "every NN-*/ folder beside this file: prompt.md, graders/, and case.yaml with scaffold.sh where the case seeds its input",
+  "note": "This file exists because brain-lint check 4 asks for evals/evals.json. The cases themselves are the folders, run with claude plugin eval."
+}

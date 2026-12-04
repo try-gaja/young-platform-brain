@@ -1,0 +1,20 @@
+{
+  "skill": "session-end",
+  "version": 4,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-close-shows-the-gate",
+    "02-end-of-day-closes-like-a-task",
+    "03-account-decision-stays-on-entity",
+    "04-company-decision-not-filed-unasked",
+    "05-caps-counted-never-moved",
+    "06-no-operator-asks",
+    "07-already-closed-stops",
+    "08-ambiguous-block-stops",
+    "09-nothing-to-close",
+    "10-not-for-save",
+    "11-not-for-session-start"
+  ]
+}

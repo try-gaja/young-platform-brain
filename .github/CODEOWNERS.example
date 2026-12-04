@@ -1,0 +1,47 @@
+# Who approves a change, by path. Copy this to .github/CODEOWNERS and replace
+# @your-org/brain-managers with your own team or username.
+#
+# CODEOWNERS evaluates top to bottom and the LAST matching pattern wins.
+# Anything no line here matches is free-write: no review, no wait.
+#
+# The tiers are the four of .claude/rules/security-baseline.md section 9. The gate sits
+# where recovery is HARD, never where damage is large: restoring deleted entities is one
+# command, noticing that a line of your ICP changed three weeks ago takes months.
+
+# constitutional, the rules that govern every other file. AGENTS.md is the Codex door to CLAUDE.md
+/CLAUDE.md                           @your-org/brain-managers
+/.claude/rules/                      @your-org/brain-managers
+/.claude/constitutional-baseline.txt @your-org/brain-managers
+/AGENTS.md                           @your-org/brain-managers
+
+# structural, the system that executes
+/.claude/skills/                     @your-org/brain-managers
+/.claude/sops/                       @your-org/brain-managers
+/.claude/hooks/                      @your-org/brain-managers
+/.claude/tools/                      @your-org/brain-managers
+/.claude/mods/                       @your-org/brain-managers
+/.codex/                             @your-org/brain-managers
+/.claude/settings.json               @your-org/brain-managers
+/.mcp.json                           @your-org/brain-managers
+/.gitignore                          @your-org/brain-managers
+/.gitattributes                      @your-org/brain-managers
+/taxonomy.yaml                       @your-org/brain-managers
+
+# doors and templates, at any depth
+CLAUDE.md                            @your-org/brain-managers
+_TEMPLATE/                           @your-org/brain-managers
+
+# knowledge that DEFINES. A department's 02-docs/ stays free-write on purpose
+/01-foundations/                     @your-org/brain-managers
+/02-wiki/*/01-context/               @your-org/brain-managers
+
+# proposals: merging one IS its approval, so the queue is gated like what it changes
+/08-inbox/                           @your-org/brain-managers
+
+# memory, objectives, automations
+/07-memory/                          @your-org/brain-managers
+/10-data/objectives.md               @your-org/brain-managers
+/11-code/                            @your-org/brain-managers
+
+# the gate protects itself, and the workflows that merge
+/.github/                            @your-org/brain-managers

@@ -1,0 +1,18 @@
+{
+  "skill": "brain-lint",
+  "version": 2,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-scoped-run-reports-dead-link",
+    "02-template-finding-goes-to-inbox",
+    "03-table-b-check-labelled-manual",
+    "04-fix-everything-is-refused",
+    "05-scope-missing-stops",
+    "06-clean-run-is-a-result",
+    "07-already-proposed-not-filed-twice",
+    "08-not-for-fold",
+    "09-not-for-query"
+  ]
+}

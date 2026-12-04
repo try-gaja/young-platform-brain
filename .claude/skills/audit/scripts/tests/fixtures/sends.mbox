@@ -1,0 +1,196 @@
+From pietro@team.example Mon Oct 05 07:00:00 2026
+Message-ID: <a1@team.example>
+Date: Mon, 05 Oct 2026 09:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Giulia Rossi <giulia.rossi@acme-logistics.example>
+Subject: Acme Logistics and the third warehouse
+X-Gmail-Labels: Sent
+X-GM-THRID: 1001
+Content-Type: text/plain; charset=utf-8
+
+Hi Giulia,
+
+saw that Acme Logistics opened a third warehouse in Verona.
+Most teams at that size lose a day a week to manual picking lists.
+
+Worth a 20 minute call next week?
+
+Pietro
+-- 
+Pietro Example, team.example
++39 333 123 4567 | pietro@team.example
+
+From giulia.rossi@acme-logistics.example Tue Oct 06 08:00:00 2026
+Message-ID: <r1@acme-logistics.example>
+In-Reply-To: <a1@team.example>
+References: <a1@team.example>
+Date: Tue, 06 Oct 2026 10:00:00 +0200
+From: Giulia Rossi <giulia.rossi@acme-logistics.example>
+To: Pietro Example <pietro@team.example>
+Subject: Re: Acme Logistics and the third warehouse
+X-GM-THRID: 1001
+Content-Type: text/plain; charset=utf-8
+
+Hi Pietro, yes, the picking lists are exactly our problem. Thursday works,
+call me on 02 1234 5678.
+
+On Mon, Oct 5, 2026 at 9:00 AM Pietro Example <pietro@team.example> wrote:
+> Hi Giulia,
+> saw that Acme Logistics opened a third warehouse in Verona.
+
+From pietro@team.example Thu Oct 01 07:00:00 2026
+Message-ID: <b1@team.example>
+Date: Thu, 01 Oct 2026 09:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Marco Bianchi <marco@brio.example>
+Subject: Picking at Brio
+X-Gmail-Labels: Sent
+X-GM-THRID: 2002
+Content-Type: text/plain; charset=utf-8
+
+Hi Marco,
+
+a question on picking at Brio: who owns the lists today?
+
+Pietro
+
+From pietro@team.example Thu Oct 08 07:00:00 2026
+Message-ID: <b2@team.example>
+In-Reply-To: <b1@team.example>
+References: <b1@team.example>
+Date: Thu, 08 Oct 2026 09:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Marco Bianchi <marco@brio.example>
+Subject: Re: Picking at Brio
+X-Gmail-Labels: Sent
+X-GM-THRID: 2002
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Hi Marco,</p><p>one line on the <b>picking</b> lists, then I stop.</p><blockquote>Hi Marco, a question on picking</blockquote></body></html>
+
+From marco@brio.example Fri Oct 09 07:00:00 2026
+Message-ID: <r2@brio.example>
+In-Reply-To: <b2@team.example>
+References: <b1@team.example> <b2@team.example>
+Date: Fri, 09 Oct 2026 09:00:00 +0200
+From: Marco Bianchi <marco@brio.example>
+To: Pietro Example <pietro@team.example>
+Subject: Re: Picking at Brio
+X-GM-THRID: 2002
+Content-Type: text/plain; charset=utf-8
+
+Go on, tell me more. Marco
+
+From pietro@team.example Fri Oct 02 07:00:00 2026
+Message-ID: <c1@team.example>
+Date: Fri, 02 Oct 2026 09:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Anna Gallo <anna@kestrel.example>
+Subject: Kestrel and the peak season
+X-Gmail-Labels: Sent
+Content-Type: text/plain; charset=utf-8
+
+Hi Anna,
+
+how does Kestrel staff the peak season?
+
+Pietro
+
+From anna@kestrel.example Fri Oct 02 07:01:00 2026
+Message-ID: <c2@kestrel.example>
+In-Reply-To: <c1@team.example>
+Date: Fri, 02 Oct 2026 09:01:00 +0200
+From: Anna Gallo <anna@kestrel.example>
+To: Pietro Example <pietro@team.example>
+Subject: Automatic reply: Kestrel and the peak season
+Auto-Submitted: auto-replied
+Content-Type: text/plain; charset=utf-8
+
+I am out of the office until 2026-10-20.
+
+From lead@delta.example Sat Oct 03 07:00:00 2026
+Message-ID: <d1@delta.example>
+Date: Sat, 03 Oct 2026 09:00:00 +0200
+From: Dora Lead <lead@delta.example>
+To: Pietro Example <pietro@team.example>
+Subject: We saw your site
+Content-Type: text/plain; charset=utf-8
+
+Can you send pricing?
+
+From pietro@team.example Sat Oct 03 08:00:00 2026
+Message-ID: <d2@team.example>
+In-Reply-To: <d1@delta.example>
+References: <d1@delta.example>
+Date: Sat, 03 Oct 2026 10:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Dora Lead <lead@delta.example>
+Subject: Re: We saw your site
+X-Gmail-Labels: Sent
+Content-Type: text/plain; charset=utf-8
+
+Here it is.
+
+From lead@delta.example Sun Oct 04 07:00:00 2026
+Message-ID: <d3@delta.example>
+In-Reply-To: <d2@team.example>
+Date: Sun, 04 Oct 2026 09:00:00 +0200
+From: Dora Lead <lead@delta.example>
+To: Pietro Example <pietro@team.example>
+Subject: Re: We saw your site
+Content-Type: text/plain; charset=utf-8
+
+Thanks, booking a call.
+
+From pietro@team.example Sat Oct 10 07:00:00 2026
+Message-ID: <e1@team.example>
+Date: Sat, 10 Oct 2026 09:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Sara Conti <sara@echo.example>
+Subject: A deck for Echo
+X-Gmail-Labels: Sent
+X-GM-THRID: 5005
+Content-Type: text/plain; charset=utf-8
+
+Hi Sara,
+
+shall I send the two-page deck?
+
+Pietro
+
+From sara@echo.example Mon Oct 12 07:00:00 2026
+Message-ID: <e2@echo.example>
+Date: Mon, 12 Oct 2026 09:00:00 +0200
+From: Sara Conti <sara@echo.example>
+To: Pietro Example <pietro@team.example>
+Subject: Re: A deck for Echo
+X-GM-THRID: 5005
+Content-Type: text/plain; charset=utf-8
+
+Yes please, send me the deck.
+
+From pietro@team.example Sun Oct 11 07:00:00 2026
+Message-ID: <f1@team.example>
+Date: Sun, 11 Oct 2026 09:00:00 +0200
+From: Pietro Example <pietro@team.example>
+To: Luca Fabbri <luca@foxtrot.example>
+Subject: Foxtrot routes
+X-Gmail-Labels: Sent
+Content-Type: text/plain; charset=utf-8
+
+Hi Luca,
+
+are the routes planned by hand?
+
+Pietro
+
+From boss@foxtrot.example Sun Oct 11 09:00:00 2026
+Message-ID: <f2@foxtrot.example>
+In-Reply-To: <f1@team.example>
+Date: Sun, 11 Oct 2026 11:00:00 +0200
+From: The Boss <boss@foxtrot.example>
+To: Pietro Example <pietro@team.example>
+Subject: Re: Foxtrot routes
+Content-Type: text/plain; charset=utf-8
+
+Luca left last month.

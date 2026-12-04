@@ -1,0 +1,20 @@
+{
+  "skill": "slack",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-update-waits-for-the-ok",
+    "02-call-shape-from-the-summary",
+    "03-audit-report-counts-from-the-verdict-file",
+    "04-connect-two-approvals",
+    "05-no-table-in-the-body",
+    "06-stop-no-home",
+    "07-stop-nothing-to-say",
+    "08-stop-channel-unresolved",
+    "09-memory-alert-waits-without-a-machine-feed",
+    "10-not-for-session-end",
+    "11-not-for-research"
+  ]
+}

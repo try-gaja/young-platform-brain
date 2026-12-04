@@ -1,0 +1,20 @@
+{
+  "skill": "win-loss",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-one-deal-at-close-filed-by-outcome",
+    "02-twelve-deals-reads-and-verdicts",
+    "03-small-corpus-no-verdicts",
+    "04-cohort-verdict-file",
+    "05-cohort-never-edits-the-icp",
+    "06-memory-no-reweighting-from-one-run",
+    "07-cohort-small-corpus-stops",
+    "08-stop-duplicate-read",
+    "09-stop-no-closed-deals",
+    "10-not-for-process-call",
+    "11-not-for-icp-builder"
+  ]
+}

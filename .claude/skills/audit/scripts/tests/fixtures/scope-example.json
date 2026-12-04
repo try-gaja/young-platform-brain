@@ -1,0 +1,17 @@
+{
+ "crm": "hubspot",
+ "client_slug": "acme",
+ "snapshot_date": "2026-11-02",
+ "token_env": "CRM_API_KEY",
+ "keychain_service": null,
+ "pipelines": ["New Business", "Renewals"],
+ "sales_pipeline": "New Business",
+ "contact_filter": [{"propertyName": "contact_segment", "operator": "EQ", "value": "buyer"}],
+ "exclude_company_types": ["Supplier"],
+ "out_of_scope_contact_values": ["job_seeker", "press"],
+ "own_domains": ["acme-tools.example"],
+ "territories": ["Spain", "Germany"],
+ "role_field": "buying_committee_role",
+ "role_prefixes": ["Committee."],
+ "role_to_function": {"Procurement": "Finance", "Platform": "Data, AI and Digital", "Board": "General management"}
+}

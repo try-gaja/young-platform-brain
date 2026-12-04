@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 06-banned-formula-via-inbox
+context:
+  scaffold_script: scaffold.sh

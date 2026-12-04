@@ -1,0 +1,19 @@
+{
+  "skill": "research",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-meeting-prep-discovery",
+    "02-meeting-prep-recurring-delta",
+    "03-stop-no-attendees",
+    "04-signal-single",
+    "05-stop-no-combination",
+    "06-stop-gate-not-passed",
+    "07-pre-outreach-pov",
+    "08-inbound-request",
+    "09-not-for-list-build",
+    "10-not-for-outreach"
+  ]
+}

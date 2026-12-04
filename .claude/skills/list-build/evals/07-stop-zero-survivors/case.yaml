@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: 07-stop-zero-survivors
+context:
+  scaffold_script: scaffold.sh

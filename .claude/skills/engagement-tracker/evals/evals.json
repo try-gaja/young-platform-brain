@@ -1,0 +1,17 @@
+{
+  "skill": "engagement-tracker",
+  "version": 1,
+  "format": "case-folders",
+  "note": "Eight cases: three that compute (ranked on a skeleton page, scored with moves, the Selecting override), two STOPs (no accounts, already run today), one unavailable channel, two that must route elsewhere. Well formed, not yet executed.",
+  "runner": "claude plugin eval, one folder per case beside this file: case.yaml and scaffold.sh seed the run copy of the brain, prompt.md holds the request, graders/ one check per file",
+  "cases": [
+    "01-skeleton-ranks-no-stage",
+    "02-scored-stages-and-moves",
+    "03-selecting-by-meeting",
+    "04-no-accounts-stop",
+    "05-not-for-fit-score",
+    "06-not-for-pipeline",
+    "07-platform-reader-unavailable",
+    "08-already-run-today"
+  ]
+}

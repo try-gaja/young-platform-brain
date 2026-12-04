@@ -1,0 +1,16 @@
+{
+  "skill": "daily-brief",
+  "version": 1,
+  "status": "7 cases, not yet run",
+  "format": "claude plugin eval case folders beside this file: prompt.md, graders/*.md, and case.yaml with scaffold.sh where the case seeds the workspace",
+  "run": "claude plugin eval <plugin root> --scaffold --allow-tools Bash,Write,Edit",
+  "cases": [
+    "01-todos-and-fresh-signals",
+    "02-no-calendar-silent-panels",
+    "03-stalled-deal-from-export",
+    "04-appends-to-existing-journal",
+    "05-empty-signal-library",
+    "06-not-for-session-start",
+    "07-not-for-meeting-prep"
+  ]
+}

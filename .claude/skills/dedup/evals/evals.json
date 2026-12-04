@@ -1,0 +1,17 @@
+{
+  "skill": "dedup",
+  "version": 1,
+  "format": "case-folders",
+  "runner": "claude plugin eval",
+  "note": "The eval set is the case folders beside this file, one per case: prompt.md, graders/*.md, and case.yaml with scaffold.sh when the case needs a seeded brain. This file only lists them, so brain-lint check 4 finds the set; every grader lives in its folder.",
+  "cases": [
+    "01-fold-on-shared-linkedin-id",
+    "02-name-only-is-never-folded",
+    "03-different-linkedin-ids-are-two-companies",
+    "04-crm-one-variant",
+    "05-stop-scope-too-wide",
+    "06-stop-variant-unresolved",
+    "07-not-for-sync",
+    "08-not-for-crm-hygiene"
+  ]
+}
